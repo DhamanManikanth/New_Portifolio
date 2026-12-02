@@ -9,10 +9,9 @@ export interface ProjectItem {
   category: string;
   description: string;
   videoUrl: string;
-  thumbnail?: string;
-  bottomGradient: string;
-  bottomText: string;
-  borderGlow: string;
+  thumbnail: string;
+  cardBg: string;
+  cardText: string;
   accentLabel: string;
   durationOrTag: string;
 }
@@ -35,8 +34,7 @@ export interface VisualItem {
 
 /**
  * CursorGlow:
- * Renders a subtle radial glow that follows the user's cursor.
- * Automatically disabled if the user prefers reduced motion or uses a coarse pointer (touch).
+ * Subtle cursor-following radial tint. Disabled for reduced motion or touch.
  */
 export function CursorGlow() {
   const [pos, setPos] = useState({ x: -500, y: -500 });
@@ -75,7 +73,7 @@ export function CursorGlow() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
       style={{
-        background: `radial-gradient(500px circle at ${pos.x}px ${pos.y}px, rgba(124, 92, 255, 0.12), rgba(56, 189, 248, 0.05) 45%, transparent 75%)`,
+        background: `radial-gradient(420px circle at ${pos.x}px ${pos.y}px, rgba(168, 184, 255, 0.14), rgba(244, 124, 90, 0.08) 45%, transparent 75%)`,
       }}
     />
   );
@@ -83,7 +81,7 @@ export function CursorGlow() {
 
 /**
  * RevealSection:
- * Wraps each section and triggers a smooth fade-up reveal when it enters the viewport.
+ * Smooth IntersectionObserver scroll reveal for every section.
  */
 export function RevealSection({
   children,
@@ -114,7 +112,7 @@ export function RevealSection({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
     );
 
     observer.observe(el);
@@ -134,8 +132,7 @@ export function RevealSection({
 
 /**
  * TiltCard:
- * Applies a subtle 3D perspective tilt on hover for project cards.
- * Respects prefers-reduced-motion.
+ * Subtle 3D perspective tilt on hover for project cards.
  */
 export function TiltCard({
   children,
@@ -160,11 +157,11 @@ export function TiltCard({
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -4.5;
-    const rotateY = ((x - centerX) / centerX) * 4.5;
+    const rotateX = ((y - centerY) / centerY) * -4;
+    const rotateY = ((x - centerX) / centerX) * 4;
 
     setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`
+      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`
     );
   };
 
@@ -189,7 +186,7 @@ export function TiltCard({
 
 /**
  * Navbar:
- * Sticky blurred header matching the dark glassmorphic reference screenshots.
+ * Sticky blurred Warm Ivory navbar with sharp Graphite borders.
  */
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -202,14 +199,14 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#06060C]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b-2 border-[#202124] bg-[#F2EEE7]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
         {/* Logo */}
         <a
           href="#"
-          className="font-display text-lg font-extrabold tracking-wider text-white transition-opacity hover:opacity-85 sm:text-xl"
+          className="font-display text-xl font-extrabold tracking-tight text-[#202124] transition-opacity hover:opacity-80 sm:text-2xl"
         >
-          DHAMAN<span className="text-[#7C5CFF]">.</span>
+          DHAMAN<span className="text-[#F47C5A]">.</span>
         </a>
 
         {/* Desktop Links */}
@@ -218,7 +215,7 @@ export function Navbar() {
             <a
               key={item.label}
               href={item.href}
-              className="text-xs font-medium tracking-[0.16em] text-[#9A9AB2] transition-colors hover:text-white"
+              className="font-label text-xs font-bold tracking-[0.16em] text-[#202124]/80 transition-colors hover:text-[#F47C5A]"
             >
               {item.label}
             </a>
@@ -229,9 +226,9 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#9D7BFF] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#06060C] shadow-[0_0_24px_rgba(124,92,255,0.45)] transition-all hover:scale-[1.03] hover:shadow-[0_0_32px_rgba(124,92,255,0.65)]"
+            className="editorial-shadow-sm inline-flex items-center justify-center border-2 border-[#202124] bg-[#F47C5A] px-4 py-2 font-label text-xs font-bold uppercase tracking-wider text-[#202124] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 sm:px-5"
           >
-            HIRE ME
+            Hire me
           </a>
 
           <button
@@ -239,7 +236,7 @@ export function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white md:hidden"
+            className="editorial-shadow-sm inline-flex h-9 w-9 items-center justify-center border-2 border-[#202124] bg-white text-[#202124] md:hidden"
           >
             <span className="sr-only">Toggle navigation</span>
             <div className="flex flex-col gap-1.5">
@@ -265,14 +262,14 @@ export function Navbar() {
 
       {/* Mobile Dropdown */}
       {menuOpen && (
-        <nav className="border-t border-white/[0.08] bg-[#0B0B16]/95 px-5 py-4 backdrop-blur-xl md:hidden">
+        <nav className="border-t-2 border-[#202124] bg-[#F2EEE7] px-5 py-4 md:hidden">
           <div className="flex flex-col gap-2">
             {navLinks.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-2 text-xs font-semibold tracking-[0.16em] text-[#9A9AB2] transition-colors hover:bg-white/5 hover:text-white"
+                className="px-3 py-2 font-label text-xs font-bold tracking-[0.16em] text-[#202124] transition-colors hover:bg-[#A8B8FF]/40"
               >
                 {item.label}
               </a>
@@ -286,8 +283,8 @@ export function Navbar() {
 
 /**
  * WorkShowcase:
- * Renders the featured project cards (matching the dark glassmorphic + gradient-panel reference)
- * plus a tabbed AI Video Reels & Brand Visuals gallery with an interactive lightbox modal.
+ * Periwinkle & Coral rectangular project cards with sharp Graphite borders,
+ * plus a tabbed AI Reels / Posters vault with a compact, easy-to-view modal.
  */
 export function WorkShowcase({
   projects,
@@ -316,48 +313,46 @@ export function WorkShowcase({
 
   return (
     <>
-      {/* Main Featured Projects Grid */}
+      {/* Main Featured Projects Grid (Periwinkle & Coral cards) */}
       <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => {
+        {projects.map((project, index) => {
           const rawUrl = project.videoUrl.trim();
           const isLocalVideo = rawUrl.startsWith("/videos/");
           const isExternal = rawUrl.startsWith("http");
 
           const cardInner = (
             <div
-              className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-[#0A0A14]/90 backdrop-blur-md transition-all duration-300 ${project.borderGlow}`}
+              className={`editorial-shadow group flex h-full flex-col overflow-hidden border-2 border-[#202124] ${project.cardBg} ${project.cardText} transition-transform duration-200 ${
+                index % 3 === 1 ? "lg:translate-y-3" : ""
+              }`}
             >
-              {/* Top Dark Video / Poster Frame */}
-              <div className="relative aspect-video w-full overflow-hidden bg-[#06060C]">
-                {project.thumbnail && (
-                  <img
-                    src={project.thumbnail}
-                    alt={project.title}
-                    className="h-full w-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-75"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#06060C]/90 via-[#06060C]/30 to-[#06060C]/50" />
+              {/* Thumbnail Frame */}
+              <div className="relative aspect-video w-full overflow-hidden border-b-2 border-[#202124] bg-[#202124]">
+                <img
+                  src={project.thumbnail}
+                  alt={project.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-[#202124]/25 transition-opacity group-hover:bg-[#202124]/15" />
 
-                <div className="absolute inset-0 flex flex-col justify-between p-4">
+                <div className="absolute inset-0 flex flex-col justify-between p-3.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-white/15 bg-black/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-md">
+                    <span className="border-2 border-[#202124] bg-[#F2EEE7] px-2.5 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]">
                       {project.accentLabel}
                     </span>
-                    <span className="rounded-full border border-white/10 bg-black/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-[#9A9AB2] backdrop-blur-md">
+                    <span className="border border-[#202124] bg-[#202124]/85 px-2 py-0.5 font-label text-[10px] font-medium uppercase tracking-wider text-[#F2EEE7]">
                       {project.durationOrTag}
                     </span>
                   </div>
 
-                  {/* Center Play Button */}
+                  {/* Play / View Indicator */}
                   <div className="flex items-center justify-center">
-                    <div
-                      className={`flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/55 text-white backdrop-blur-md transition-all duration-300 ${
-                        rawUrl
-                          ? "group-hover:scale-110 group-hover:border-[#7C5CFF] group-hover:bg-[#7C5CFF]/80"
-                          : "opacity-75"
-                      }`}
-                    >
-                      <Play className="ml-0.5 h-5 w-5 fill-current" />
+                    <div className="editorial-shadow-sm flex h-11 w-11 items-center justify-center border-2 border-[#202124] bg-[#F2EEE7] text-[#202124] transition-transform duration-200 group-hover:scale-110">
+                      {isLocalVideo ? (
+                        <Play className="ml-0.5 h-4 w-4 fill-current" />
+                      ) : (
+                        <ArrowUpRight className="h-4 w-4" />
+                      )}
                     </div>
                   </div>
 
@@ -365,28 +360,26 @@ export function WorkShowcase({
                 </div>
               </div>
 
-              {/* Bottom Vibrant Gradient Panel */}
-              <div
-                className={`flex flex-1 flex-col justify-between bg-gradient-to-br p-5 ${project.bottomGradient} ${project.bottomText}`}
-              >
+              {/* Card Body */}
+              <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider opacity-80">
+                  <p className="font-label text-[11px] font-bold uppercase tracking-wider opacity-80">
                     {project.category}
                   </p>
                   <h3 className="mt-1.5 font-display text-xl font-extrabold leading-snug">
                     {project.title}
                   </h3>
-                  <p className="mt-2 text-xs font-medium leading-relaxed opacity-85 sm:text-sm">
+                  <p className="mt-2 text-sm font-medium leading-relaxed opacity-90">
                     {project.description}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-current/15 pt-3 text-[11px] font-extrabold uppercase tracking-wider">
+                <div className="mt-5 flex items-center justify-between border-t-2 border-[#202124]/20 pt-3 font-label text-xs font-bold uppercase tracking-wider">
                   <span>
                     {isLocalVideo
                       ? "WATCH REEL"
                       : isExternal
-                        ? "WATCH / VISIT"
+                        ? "VISIT PROJECT"
                         : "LINK COMING SOON"}
                   </span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -408,7 +401,7 @@ export function WorkShowcase({
                       category: project.category,
                     })
                   }
-                  className="h-full w-full text-left cursor-pointer"
+                  className="h-full w-full cursor-pointer text-left"
                 >
                   {cardInner}
                 </button>
@@ -441,24 +434,24 @@ export function WorkShowcase({
 
       {/* Interactive Reels & Visuals Archive */}
       <div className="mt-20">
-        <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 border-b-2 border-[#202124] pb-5 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7C5CFF]">
+            <p className="font-label text-xs font-bold uppercase tracking-[0.2em] text-[#202124]/70">
               Portfolio Vault
             </p>
-            <h3 className="mt-1 font-display text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl">
-              AI Video Reels &amp; Brand Visuals
+            <h3 className="mt-1 font-display text-2xl font-extrabold uppercase tracking-tight text-[#202124] sm:text-3xl">
+              AI Video Reels &amp; Posters
             </h3>
           </div>
 
-          <div className="inline-flex rounded-full border border-white/10 bg-[#0D0D1A] p-1">
+          <div className="inline-flex border-2 border-[#202124] bg-white p-1 editorial-shadow-sm">
             <button
               type="button"
               onClick={() => setActiveTab("reels")}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`inline-flex items-center gap-2 px-4 py-2 font-label text-xs font-bold uppercase tracking-wider transition-colors ${
                 activeTab === "reels"
-                  ? "bg-gradient-to-r from-[#7C5CFF] to-[#9D7BFF] text-[#06060C] shadow-[0_0_16px_rgba(124,92,255,0.4)]"
-                  : "text-[#9A9AB2] hover:text-white"
+                  ? "bg-[#202124] text-[#F2EEE7]"
+                  : "text-[#202124] hover:bg-[#A8B8FF]/30"
               }`}
             >
               <Film className="h-3.5 w-3.5" />
@@ -467,10 +460,10 @@ export function WorkShowcase({
             <button
               type="button"
               onClick={() => setActiveTab("visuals")}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`inline-flex items-center gap-2 px-4 py-2 font-label text-xs font-bold uppercase tracking-wider transition-colors ${
                 activeTab === "visuals"
-                  ? "bg-gradient-to-r from-[#7C5CFF] to-[#9D7BFF] text-[#06060C] shadow-[0_0_16px_rgba(124,92,255,0.4)]"
-                  : "text-[#9A9AB2] hover:text-white"
+                  ? "bg-[#202124] text-[#F2EEE7]"
+                  : "text-[#202124] hover:bg-[#F47C5A]/30"
               }`}
             >
               <ImageIcon className="h-3.5 w-3.5" />
@@ -482,7 +475,7 @@ export function WorkShowcase({
         {/* Reels Grid */}
         {activeTab === "reels" ? (
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {reels.map((reel) => (
+            {reels.map((reel, idx) => (
               <button
                 key={reel.id}
                 type="button"
@@ -494,29 +487,30 @@ export function WorkShowcase({
                     category: reel.category,
                   })
                 }
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0D0D1A] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#7C5CFF]/60 hover:shadow-[0_0_30px_rgba(124,92,255,0.18)]"
+                className={`editorial-shadow-sm group overflow-hidden border-2 border-[#202124] text-left transition-transform duration-200 hover:-translate-y-1 ${
+                  idx % 2 === 0 ? "bg-[#A8B8FF]" : "bg-[#F47C5A]"
+                }`}
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-black">
+                <div className="relative aspect-video w-full overflow-hidden border-b-2 border-[#202124] bg-[#202124]">
                   <img
                     src={reel.poster}
                     alt={reel.title}
-                    className="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+                    className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06060C] via-transparent to-black/40" />
-                  <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                  <span className="absolute left-3 top-3 border-2 border-[#202124] bg-[#F2EEE7] px-2.5 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]">
                     {reel.tag}
                   </span>
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-110 group-hover:border-[#7C5CFF] group-hover:bg-[#7C5CFF]">
+                    <div className="editorial-shadow-sm flex h-10 w-10 items-center justify-center border-2 border-[#202124] bg-[#F2EEE7] text-[#202124] transition-transform duration-200 group-hover:scale-110">
                       <Play className="ml-0.5 h-4 w-4 fill-current" />
                     </div>
                   </div>
                 </div>
-                <div className="p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7C5CFF]">
+                <div className="p-4 text-[#202124]">
+                  <p className="font-label text-[10px] font-bold uppercase tracking-wider opacity-80">
                     {reel.category}
                   </p>
-                  <h4 className="mt-1 font-display text-base font-bold text-white">
+                  <h4 className="mt-1 font-display text-base font-extrabold">
                     {reel.title}
                   </h4>
                 </div>
@@ -526,7 +520,7 @@ export function WorkShowcase({
         ) : (
           /* Visuals / Posters Grid */
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visuals.map((item) => (
+            {visuals.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
@@ -538,21 +532,22 @@ export function WorkShowcase({
                     category: item.category,
                   })
                 }
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0D0D1A] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#2DD4BF]/60 hover:shadow-[0_0_30px_rgba(45,212,191,0.16)]"
+                className={`editorial-shadow-sm group overflow-hidden border-2 border-[#202124] text-left transition-transform duration-200 hover:-translate-y-1 ${
+                  idx % 2 === 0 ? "bg-[#F47C5A]" : "bg-[#A8B8FF]"
+                }`}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b-2 border-[#202124] bg-[#202124]">
                   <img
                     src={item.src}
                     alt={item.title}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06060C]/90 via-transparent to-transparent" />
                 </div>
-                <div className="p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
+                <div className="p-4 text-[#202124]">
+                  <p className="font-label text-[10px] font-bold uppercase tracking-wider opacity-80">
                     {item.category}
                   </p>
-                  <h4 className="mt-1 font-display text-base font-bold text-white">
+                  <h4 className="mt-1 font-display text-base font-extrabold">
                     {item.title}
                   </h4>
                 </div>
@@ -562,52 +557,52 @@ export function WorkShowcase({
         )}
       </div>
 
-      {/* Lightbox / Video Modal */}
+      {/* Compact, Easy-to-View Lightbox Modal */}
       {modalMedia && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={modalMedia.title}
           onClick={() => setModalMedia(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#202124]/75 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#0B0B14] shadow-2xl"
+            className="editorial-shadow w-full max-w-xl overflow-hidden border-2 border-[#202124] bg-[#F2EEE7] text-[#202124]"
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7C5CFF]">
+            <div className="flex items-center justify-between border-b-2 border-[#202124] bg-[#A8B8FF] px-4 py-3">
+              <div className="pr-3">
+                <p className="font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]/80">
                   {modalMedia.category}
                 </p>
-                <h4 className="font-display text-lg font-bold text-white">
+                <h4 className="font-display text-base font-extrabold leading-tight sm:text-lg">
                   {modalMedia.title}
                 </h4>
               </div>
               <button
                 type="button"
-                aria-label="Close modal"
+                aria-label="Close viewer"
                 onClick={() => setModalMedia(null)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/15"
+                className="editorial-shadow-sm flex h-8 w-8 shrink-0 items-center justify-center border-2 border-[#202124] bg-[#F2EEE7] text-[#202124] transition-colors hover:bg-[#F47C5A]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex max-h-[78vh] items-center justify-center bg-black p-2 sm:p-4">
+            <div className="flex items-center justify-center bg-[#202124] p-3">
               {modalMedia.type === "video" ? (
                 <video
                   src={modalMedia.src}
                   controls
                   playsInline
                   autoPlay
-                  className="max-h-[70vh] w-full rounded-xl object-contain"
+                  className="max-h-[55vh] w-full object-contain"
                 />
               ) : (
                 <img
                   src={modalMedia.src}
                   alt={modalMedia.title}
-                  className="max-h-[72vh] w-auto rounded-xl object-contain"
+                  className="max-h-[55vh] w-auto object-contain"
                 />
               )}
             </div>

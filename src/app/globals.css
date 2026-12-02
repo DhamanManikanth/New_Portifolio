@@ -1,35 +1,51 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: var(--font-jakarta), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --bg-primary: #06060C;
-  --bg-secondary: #0D0D1A;
-  --text-primary: #F1F1FA;
-  --text-muted: #9A9AB2;
-  --accent-violet: #7C5CFF;
-  --accent-cyan: #2DD4BF;
-  --accent-orange: #FF5500;
-  --accent-pink: #F472B6;
+  --ivory: #F2EEE7;
+  --periwinkle: #A8B8FF;
+  --coral: #F47C5A;
+  --sage: #B9D9A8;
+  --graphite: #202124;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #06060C;
-  color: #F1F1FA;
+  background-color: #F2EEE7;
+  color: #202124;
 }
 
 body {
-  background-color: #06060C;
-  color: #F1F1FA;
+  background-color: #F2EEE7;
+  color: #202124;
   overflow-x: clip;
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: var(--font-jakarta), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+}
+
+.font-label {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Neo-brutalist subtle sharp shadows */
+.editorial-shadow {
+  box-shadow: 4px 4px 0px #202124;
+}
+
+.editorial-shadow-sm {
+  box-shadow: 3px 3px 0px #202124;
+}
+
+.editorial-shadow-ivory {
+  box-shadow: 4px 4px 0px #F2EEE7;
 }
 
 /* Animated gradient text */
@@ -46,7 +62,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .animate-gradient-text {
-  background: linear-gradient(90deg, #7C5CFF, #38BDF8, #C49EFF, #7C5CFF);
+  background: linear-gradient(90deg, #F47C5A, #6D7CE8, #202124, #F47C5A);
   background-size: 240% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -54,16 +70,16 @@ h1, h2, h3, h4, .font-display {
   animation: gradient-shift 6s ease infinite;
 }
 
-/* Soft floating gradient blobs */
+/* Soft floating accent blobs */
 @keyframes float-blob-1 {
   0%, 100% {
     transform: translate(0px, 0px) scale(1);
   }
   33% {
-    transform: translate(30px, -22px) scale(1.06);
+    transform: translate(28px, -18px) scale(1.05);
   }
   66% {
-    transform: translate(-18px, 18px) scale(0.96);
+    transform: translate(-16px, 16px) scale(0.96);
   }
 }
 
@@ -72,10 +88,10 @@ h1, h2, h3, h4, .font-display {
     transform: translate(0px, 0px) scale(1);
   }
   33% {
-    transform: translate(-28px, 22px) scale(0.95);
+    transform: translate(-24px, 20px) scale(0.95);
   }
   66% {
-    transform: translate(22px, -16px) scale(1.05);
+    transform: translate(20px, -14px) scale(1.04);
   }
 }
 
@@ -110,7 +126,7 @@ h1, h2, h3, h4, .font-display {
 /* Scroll reveal utility */
 .reveal-section {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(22px);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -126,16 +142,16 @@ h1, h2, h3, h4, .font-display {
 }
 
 ::-webkit-scrollbar-track {
-  background: #06060C;
+  background: #F2EEE7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #23233E;
-  border-radius: 4px;
+  background: #202124;
+  border-radius: 0px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #7C5CFF;
+  background: #F47C5A;
 }
 
 /* Respect prefers-reduced-motion */

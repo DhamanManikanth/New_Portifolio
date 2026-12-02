@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["700", "800"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -16,10 +16,17 @@ const inter = Inter({
   display: "swap",
 });
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "DHAMAN. — AI Video Creative Director & Designer",
   description:
-    "Goli Dhaman Manikanth — Co-founder of Manify Media. AI Video Creative Director, Designer, and Zoho Developer crafting cinematic AI ads, promos, reels, and web experiences.",
+    "Goli Dhaman Manikanth — Co-founder of Manify Media. AI Video Creative Director, Designer, and Zoho Developer crafting AI ads, promos, reels, and web experiences in English and Telugu.",
   keywords: [
     "AI Video Creative Director",
     "Dhaman Manikanth",
@@ -39,9 +46,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${inter.variable} scroll-smooth`}
+      className={`${manrope.variable} ${inter.variable} ${spaceGrotesk.variable} scroll-smooth`}
     >
-      <body className="bg-[#06060C] text-[#F1F1FA] font-sans antialiased selection:bg-[#7C5CFF]/40 selection:text-white overflow-x-clip">
+      <body className="bg-[#F2EEE7] text-[#202124] font-sans antialiased selection:bg-[#F47C5A] selection:text-white overflow-x-clip">
         {children}
       </body>
     </html>
