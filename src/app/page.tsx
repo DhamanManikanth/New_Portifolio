@@ -1,7 +1,6 @@
 import React from "react";
 import {
   ArrowUpRight,
-  Award,
   Bot,
   Clapperboard,
   Code2,
@@ -289,7 +288,7 @@ const EXPERIENCE_TIMELINE = [
   {
     role: "Designer & AI Learner",
     org: "Repeatless",
-    period: "May 2025 – Present · Remote",
+    period: "Experience · Remote",
     highlight: "Startup by Instagram Creator",
     points: [
       "Handling brand and platform interface visuals for an AI automation startup",
@@ -383,12 +382,6 @@ const CONTACT_LINKS = [
     cardBg: "bg-[#F2EEE7] text-[#202124]",
   },
   {
-    label: "WHATSAPP",
-    value: "+91 8374313752",
-    href: "https://wa.me/918374313752",
-    cardBg: "bg-[#B9D9A8] text-[#202124]",
-  },
-  {
     label: "LINKEDIN",
     value: "dhaman-manikanth-goli",
     href: "https://www.linkedin.com/in/dhaman-manikanth-goli",
@@ -404,7 +397,7 @@ const CONTACT_LINKS = [
     label: "YOUTUBE",
     value: "@Dhaman_explores",
     href: "https://www.youtube.com/@Dhaman_explores",
-    cardBg: "bg-[#F2EEE7] text-[#202124]",
+    cardBg: "bg-[#B9D9A8] text-[#202124]",
   },
 ];
 
@@ -619,6 +612,13 @@ export default function PortfolioPage() {
                   building applications, dashboards, and workflows across the
                   Zoho ecosystem.
                 </p>
+                <p className="mt-4 text-base font-medium leading-relaxed text-[#202124]/80">
+                  Beyond client work, I&apos;ve served as Hackathon Coordinator
+                  and Editor for the NIAT GenAI Club and contributed to campus
+                  campaigns with the Media Council Club — mentoring peers on
+                  AI tools and applying technology to storytelling, education,
+                  and cross-cultural creative projects.
+                </p>
 
                 {/* Experience Timeline Cards */}
                 <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -718,25 +718,140 @@ export default function PortfolioPage() {
               })}
             </div>
 
-            {/* Recognition Banner */}
-            <div className="editorial-shadow mt-8 flex flex-col items-start justify-between gap-4 border-2 border-[#202124] bg-[#F2EEE7] p-6 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-[#202124] bg-[#F47C5A] text-[#202124]">
-                  <Award className="h-6 w-6" />
-                </div>
+            {/* Recognition & Certifications */}
+            <div className="mt-12">
+              <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                 <div>
-                  <p className="font-label text-xs font-bold uppercase tracking-wider text-[#202124]/70">
-                    Recognition
+                  <p className="font-label text-xs font-bold uppercase tracking-[0.2em] text-[#202124]/75">
+                    Certifications &amp; Recognition
                   </p>
-                  <p className="mt-0.5 font-display text-lg font-extrabold text-[#202124]">
-                    Certificate of Merit — Naukri Young Turks 2026
-                  </p>
+                  <h3 className="mt-1 font-display text-2xl font-extrabold uppercase tracking-tight text-[#202124] sm:text-3xl">
+                    Verified credentials &amp; awards.
+                  </h3>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 border-2 border-[#202124] bg-[#A8B8FF] px-4 py-1.5 font-label text-sm font-bold uppercase text-[#202124]">
-                <Sparkles className="h-4 w-4" />
-                Score: 92.11
-              </span>
+
+              {/* Featured Anthropic Credential */}
+              <div className="editorial-shadow border-2 border-[#202124] bg-[#F2EEE7] p-6 sm:p-8">
+                <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                  <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                    <div className="h-24 w-24 shrink-0 overflow-hidden border-2 border-[#202124] bg-white p-1.5 editorial-shadow-sm">
+                      <img
+                        src="/images/badge-claude-dev.png"
+                        alt="Claude Certified Developer - Foundations Badge"
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="border-2 border-[#202124] bg-[#F47C5A] px-2.5 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]">
+                          Certification
+                        </span>
+                        <span className="border-2 border-[#202124] bg-[#A8B8FF] px-2.5 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]">
+                          Foundational
+                        </span>
+                      </div>
+                      <h4 className="mt-2 font-display text-xl font-extrabold text-[#202124] sm:text-2xl">
+                        Claude Certified Developer - Foundations
+                      </h4>
+                      <p className="mt-1 font-label text-xs font-bold uppercase tracking-wider text-[#202124]/75">
+                        Issued by{" "}
+                        <a
+                          href="https://www.credly.com/org/anthropic"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-2 underline-offset-2 hover:text-[#F47C5A]"
+                        >
+                          Anthropic
+                        </a>
+                      </p>
+                      <p className="mt-2.5 max-w-2xl text-sm font-medium leading-relaxed text-[#202124]/80">
+                        The Claude Certified Developer – Foundations credential
+                        is designed for developers. Earners can build,
+                        integrate, and ship production applications and agents
+                        on Claude using the Claude API, Claude Code, custom
+                        tools, and MCP servers.
+                      </p>
+                    </div>
+                  </div>
+
+                  <a
+                    href="https://www.credly.com/org/anthropic"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-shadow-sm inline-flex shrink-0 items-center gap-2 self-start border-2 border-[#202124] bg-[#202124] px-4 py-2.5 font-label text-xs font-bold uppercase tracking-wider text-[#F2EEE7] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 md:self-center"
+                  >
+                    Anthropic Credly
+                    <ArrowUpRight className="h-4 w-4 text-[#F47C5A]" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Additional Certificates Grid */}
+              <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+                {/* Claude Credly Credential Screenshot */}
+                <div className="editorial-shadow flex flex-col justify-between border-2 border-[#202124] bg-[#F2EEE7] overflow-hidden">
+                  <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#202124] bg-white">
+                    <img
+                      src="/images/cert-claude-credly.png"
+                      alt="Claude Certified Developer - Foundations Credential"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <span className="font-label text-[10px] font-bold uppercase tracking-wider text-[#F47C5A]">
+                      Anthropic · Credly
+                    </span>
+                    <h4 className="mt-1 font-display text-base font-extrabold text-[#202124]">
+                      Claude Certified Developer
+                    </h4>
+                  </div>
+                </div>
+
+                {/* Naukri Young Turks 2026 */}
+                <div className="editorial-shadow flex flex-col justify-between border-2 border-[#202124] bg-[#F2EEE7] overflow-hidden">
+                  <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#202124] bg-white">
+                    <img
+                      src="/images/cert-young-turks.jpg"
+                      alt="Certificate of Merit - Naukri Campus Young Turks 2026"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-2 p-4">
+                    <div>
+                      <span className="font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]/70">
+                        Naukri Young Turks 2026
+                      </span>
+                      <h4 className="mt-0.5 font-display text-base font-extrabold text-[#202124]">
+                        Certificate of Merit
+                      </h4>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1 border-2 border-[#202124] bg-[#A8B8FF] px-2.5 py-1 font-label text-xs font-bold text-[#202124]">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      92.11
+                    </span>
+                  </div>
+                </div>
+
+                {/* NIAT GenAI Club Certificate */}
+                <div className="editorial-shadow flex flex-col justify-between border-2 border-[#202124] bg-[#F2EEE7] overflow-hidden">
+                  <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#202124] bg-white">
+                    <img
+                      src="/images/cert-genai-club.jpg"
+                      alt="Certificate of Appreciation - NIAT GenAI Club"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <span className="font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]/70">
+                      NIAT GenAI Club · 2024–2026
+                    </span>
+                    <h4 className="mt-0.5 font-display text-base font-extrabold text-[#202124]">
+                      Editor — Creative &amp; Content
+                    </h4>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </RevealSection>
