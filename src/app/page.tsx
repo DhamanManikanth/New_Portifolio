@@ -817,12 +817,17 @@ export default function PortfolioPage() {
                 </a>
 
                 {/* Naukri Young Turks 2026 */}
-                <div className="editorial-shadow flex flex-col justify-between border-2 border-[#202124] bg-[#F2EEE7] overflow-hidden">
+                <a
+                  href="https://www.naukri.com/campus/certificates/young_turks26_round_1_achievement/v0/6acf49004e85f92659e62aad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-shadow group flex flex-col justify-between overflow-hidden border-2 border-[#202124] bg-[#F2EEE7] transition-transform duration-200 hover:-translate-y-1"
+                >
                   <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#202124] bg-white">
                     <img
                       src="/images/cert-young-turks.jpg"
                       alt="Certificate of Merit - Naukri Campus Young Turks 2026"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex items-center justify-between gap-2 p-4">
@@ -834,31 +839,42 @@ export default function PortfolioPage() {
                         Certificate of Merit
                       </h4>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 border-2 border-[#202124] bg-[#A8B8FF] px-2.5 py-1 font-label text-xs font-bold text-[#202124]">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      92.11
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex shrink-0 items-center gap-1 border-2 border-[#202124] bg-[#A8B8FF] px-2.5 py-1 font-label text-xs font-bold text-[#202124]">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        92.11
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#202124]" />
+                    </div>
                   </div>
-                </div>
+                </a>
 
                 {/* NIAT GenAI Club Certificate */}
-                <div className="editorial-shadow flex flex-col justify-between border-2 border-[#202124] bg-[#F2EEE7] overflow-hidden">
+                <a
+                  href="https://drive.google.com/file/d/1tV223b80yVN8W7abUEP_VpZzMkUkk7oN/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-shadow group flex flex-col justify-between overflow-hidden border-2 border-[#202124] bg-[#F2EEE7] transition-transform duration-200 hover:-translate-y-1"
+                >
                   <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#202124] bg-white">
                     <img
                       src="/images/cert-genai-club.jpg"
                       alt="Certificate of Appreciation - NIAT GenAI Club"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-4">
-                    <span className="font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]/70">
-                      NIAT GenAI Club · 2024–2026
-                    </span>
-                    <h4 className="mt-0.5 font-display text-base font-extrabold text-[#202124]">
-                      Editor — Creative &amp; Content
-                    </h4>
+                  <div className="flex items-center justify-between gap-2 p-4">
+                    <div>
+                      <span className="font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]/70">
+                        NIAT GenAI Club · 2024–2026
+                      </span>
+                      <h4 className="mt-0.5 font-display text-base font-extrabold text-[#202124]">
+                        Editor — Creative &amp; Content
+                      </h4>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#202124]" />
                   </div>
-                </div>
+                </a>
               </div>
             </div>
           </div>
