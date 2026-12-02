@@ -776,12 +776,12 @@ export default function PortfolioPage() {
                   </div>
 
                   <a
-                    href="https://www.credly.com/org/anthropic"
+                    href="https://www.credly.com/badges/ea98e2cf-80b8-4593-a572-528ec2075992/public_url"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="editorial-shadow-sm inline-flex shrink-0 items-center gap-2 self-start border-2 border-[#202124] bg-[#202124] px-4 py-2.5 font-label text-xs font-bold uppercase tracking-wider text-[#F2EEE7] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 md:self-center"
                   >
-                    Anthropic Credly
+                    Verify Credential
                     <ArrowUpRight className="h-4 w-4 text-[#F47C5A]" />
                   </a>
                 </div>
@@ -790,23 +790,31 @@ export default function PortfolioPage() {
               {/* Additional Certificates Grid */}
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
                 {/* Claude Credly Credential Screenshot */}
-                <div className="editorial-shadow flex flex-col justify-between border-2 border-[#202124] bg-[#F2EEE7] overflow-hidden">
+                <a
+                  href="https://www.credly.com/badges/ea98e2cf-80b8-4593-a572-528ec2075992/public_url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-shadow group flex flex-col justify-between overflow-hidden border-2 border-[#202124] bg-[#F2EEE7] transition-transform duration-200 hover:-translate-y-1"
+                >
                   <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#202124] bg-white">
                     <img
                       src="/images/cert-claude-credly.png"
                       alt="Claude Certified Developer - Foundations Credential"
-                      className="h-full w-full object-cover object-top"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-4">
-                    <span className="font-label text-[10px] font-bold uppercase tracking-wider text-[#F47C5A]">
-                      Anthropic · Credly
-                    </span>
-                    <h4 className="mt-1 font-display text-base font-extrabold text-[#202124]">
-                      Claude Certified Developer
-                    </h4>
+                  <div className="flex items-center justify-between gap-2 p-4">
+                    <div>
+                      <span className="font-label text-[10px] font-bold uppercase tracking-wider text-[#F47C5A]">
+                        Anthropic · Credly
+                      </span>
+                      <h4 className="mt-1 font-display text-base font-extrabold text-[#202124]">
+                        Claude Certified Developer
+                      </h4>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#202124]" />
                   </div>
-                </div>
+                </a>
 
                 {/* Naukri Young Turks 2026 */}
                 <div className="editorial-shadow flex flex-col justify-between border-2 border-[#202124] bg-[#F2EEE7] overflow-hidden">
