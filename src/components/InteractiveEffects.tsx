@@ -204,6 +204,37 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Global UI sound delegation for every interactive link/button across the site
+  useEffect(() => {
+    let lastHoverTime = 0;
+    let lastHoverEl: Element | null = null;
+
+    const handleGlobalClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest("a, button");
+      if (!target || target.getAttribute("data-sfx") === "custom") return;
+      playSfx("click");
+    };
+
+    const handleGlobalHover = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest("a, button");
+      if (!target || target === lastHoverEl || target.getAttribute("data-sfx") === "custom") {
+        return;
+      }
+      const now = Date.now();
+      if (now - lastHoverTime < 90) return;
+      lastHoverTime = now;
+      lastHoverEl = target;
+      playSfx("select");
+    };
+
+    document.addEventListener("click", handleGlobalClick, { passive: true });
+    document.addEventListener("mouseover", handleGlobalHover, { passive: true });
+    return () => {
+      document.removeEventListener("click", handleGlobalClick);
+      document.removeEventListener("mouseover", handleGlobalHover);
+    };
+  }, []);
+
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090B]/85 backdrop-blur-md">
@@ -232,6 +263,7 @@ export function Navbar() {
           <div className="flex items-center gap-2.5">
             <button
               type="button"
+              data-sfx="custom"
               onClick={toggleSound}
               aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
               title={soundOn ? "UI Sound: On" : "UI Sound: Off"}
@@ -523,6 +555,7 @@ export function WorkShowcase({
               <button
                 key={item.id}
                 type="button"
+                data-sfx="custom"
                 onClick={() => {
                   playSfx("click");
                   setModalMedia({
@@ -630,6 +663,7 @@ export function ToolkitSwitcher({ items }: { items: ToolkitItem[] }) {
               <button
                 key={item.id}
                 type="button"
+                data-sfx="custom"
                 onClick={() => {
                   playSfx("select");
                   setActiveId(item.id);
