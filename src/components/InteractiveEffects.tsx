@@ -1,7 +1,32 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Film, Image as ImageIcon, Play, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Film,
+  Image as ImageIcon,
+  Play,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
+
+let globalSoundEnabled = true;
+
+function playSfx(type: "click" | "select") {
+  if (typeof window === "undefined" || !globalSoundEnabled) return;
+  try {
+    const src =
+      type === "select" ? "/sounds/sfx-select.wav" : "/sounds/sfx-click.wav";
+    const audio = new Audio(src);
+    audio.volume = type === "select" ? 0.45 : 0.35;
+    void audio.play().catch(() => {
+      // Ignore autoplay blocks before first user gesture
+    });
+  } catch {
+    // Ignore audio errors on unsupported environments
+  }
+}
 
 export interface ProjectItem {
   id: string;
@@ -153,6 +178,14 @@ export function RevealSection({
  */
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    globalSoundEnabled = next;
+    if (next) playSfx("click");
+  };
 
   const navItems = [
     { label: "HOME", href: "#" },
@@ -195,14 +228,34 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Stark white MENU button matching reference video */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            className="bg-white px-4 py-1.5 font-label text-[11px] font-bold uppercase tracking-[0.16em] text-[#09090B] transition-colors hover:bg-[#FF3B30] hover:text-white"
-          >
-            MENU
-          </button>
+          {/* Sound Toggle + Stark white MENU button */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
+              title={soundOn ? "UI Sound: On" : "UI Sound: Off"}
+              className="inline-flex items-center gap-1.5 border border-white/15 bg-[#111114] px-2.5 py-1.5 font-label text-[10px] font-bold uppercase tracking-wider text-[#8E8E98] transition-colors hover:border-white/40 hover:text-white"
+            >
+              {soundOn ? (
+                <Volume2 className="h-3.5 w-3.5 text-[#FF3B30]" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" />
+              )}
+              <span className="hidden sm:inline">{soundOn ? "SFX" : "MUTE"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                playSfx("click");
+                setMenuOpen(true);
+              }}
+              className="bg-white px-4 py-1.5 font-label text-[11px] font-bold uppercase tracking-[0.16em] text-[#09090B] transition-colors hover:bg-[#FF3B30] hover:text-white"
+            >
+              MENU
+            </button>
+          </div>
         </div>
       </header>
 
@@ -390,7 +443,10 @@ export function WorkShowcase({
           <div className="inline-flex border border-white/15 bg-[#111114] p-1">
             <button
               type="button"
-              onClick={() => setActiveTab("reels")}
+              onClick={() => {
+                playSfx("click");
+                setActiveTab("reels");
+              }}
               className={`inline-flex items-center gap-2 px-4 py-2 font-label text-[11px] font-bold uppercase tracking-wider transition-colors ${
                 activeTab === "reels"
                   ? "bg-white text-[#09090B]"
@@ -402,7 +458,10 @@ export function WorkShowcase({
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("visuals")}
+              onClick={() => {
+                playSfx("click");
+                setActiveTab("visuals");
+              }}
               className={`inline-flex items-center gap-2 px-4 py-2 font-label text-[11px] font-bold uppercase tracking-wider transition-colors ${
                 activeTab === "visuals"
                   ? "bg-white text-[#09090B]"
@@ -421,14 +480,15 @@ export function WorkShowcase({
               <button
                 key={reel.id}
                 type="button"
-                onClick={() =>
+                onClick={() => {
+                  playSfx("click");
                   setModalMedia({
                     type: "video",
                     src: reel.src,
                     title: reel.title,
                     category: reel.category,
-                  })
-                }
+                  });
+                }}
                 className="group overflow-hidden border border-white/10 bg-[#111114] text-left transition-colors hover:border-[#FF3B30]/70"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-black">
@@ -463,14 +523,15 @@ export function WorkShowcase({
               <button
                 key={item.id}
                 type="button"
-                onClick={() =>
+                onClick={() => {
+                  playSfx("click");
                   setModalMedia({
                     type: "image",
                     src: item.src,
                     title: item.title,
                     category: item.category,
-                  })
-                }
+                  });
+                }}
                 className="group overflow-hidden border border-white/10 bg-[#111114] text-left transition-colors hover:border-[#FF3B30]/70"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
@@ -569,8 +630,16 @@ export function ToolkitSwitcher({ items }: { items: ToolkitItem[] }) {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveId(item.id)}
-                onMouseEnter={() => setActiveId(item.id)}
+                onClick={() => {
+                  playSfx("select");
+                  setActiveId(item.id);
+                }}
+                onMouseEnter={() => {
+                  if (item.id !== activeId) {
+                    setActiveId(item.id);
+                    playSfx("select");
+                  }
+                }}
                 className={`block w-full text-left font-display text-3xl font-extrabold uppercase tracking-tight transition-colors sm:text-4xl ${
                   isActive
                     ? "text-white"

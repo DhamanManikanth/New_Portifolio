@@ -55,7 +55,7 @@ const PROJECTS: ProjectItem[] = [
     description:
       "AI-powered creative production initiative crafting brand videos, ads, and digital experiences.",
     videoUrl: "https://manify-media.vercel.app/",
-    thumbnail: "/images/thumb-brand-reel.jpg",
+    thumbnail: "/images/thumb-manify-media.jpg",
     marqueeLabel: "MANIFY MEDIA",
   },
   {
@@ -413,8 +413,8 @@ const CONTACT_LINKS = [
   { label: "EMAIL", value: "dhaman211@gmail.com", href: "mailto:dhaman211@gmail.com" },
   {
     label: "LINKEDIN",
-    value: "dhaman-manikanth-goli",
-    href: "https://www.linkedin.com/in/dhaman-manikanth-goli",
+    value: "dhaman-manikanth",
+    href: "https://www.linkedin.com/in/dhaman-manikanth",
   },
   {
     label: "INSTAGRAM",
@@ -499,6 +499,15 @@ export default function PortfolioPage() {
                     className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 font-label text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#09090B]"
                   >
                     EXPERIENCE
+                  </a>
+                  <a
+                    href="/Dhaman-Manikanth-Resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 font-label text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:border-[#FF3B30] hover:bg-[#FF3B30] hover:text-white"
+                  >
+                    RESUME (PDF)
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                   <a
                     href="https://manify-media.vercel.app/"
