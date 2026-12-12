@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Manrope, Space_Grotesk } from "next/font/google";
+import { Barlow_Condensed, Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({
+const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-manrope",
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -24,16 +24,16 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "DHAMAN. — AI Video Creative Director & Designer",
+  title: "DHAMAN MANIKANTH — Software & Zoho Developer · AI Technologist",
   description:
-    "Goli Dhaman Manikanth — Co-founder of Manify Media. AI Video Creative Director, Designer, and Zoho Developer crafting AI ads, promos, reels, and web experiences in English and Telugu.",
+    "Goli Dhaman Manikanth — Software & Zoho Developer, Co-founder of Manify Media. Building business applications, workflow automations, web platforms, and AI-powered creative solutions.",
   keywords: [
-    "AI Video Creative Director",
     "Dhaman Manikanth",
-    "Manify Media",
-    "AI Commercials",
-    "Prompt Direction",
     "Zoho Developer",
+    "Deluge Scripting",
+    "Full-Stack Web Developer",
+    "AI Technologist",
+    "Manify Media",
     "Hyderabad",
   ],
 };
@@ -46,9 +46,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable} ${spaceGrotesk.variable} scroll-smooth`}
+      className={`${barlowCondensed.variable} ${inter.variable} ${spaceGrotesk.variable} scroll-smooth`}
     >
-      <body className="bg-[#F2EEE7] text-[#202124] font-sans antialiased selection:bg-[#F47C5A] selection:text-white overflow-x-clip">
+      <body className="bg-[#09090B] text-white font-sans antialiased selection:bg-[#FF3B30] selection:text-white overflow-x-clip">
         {children}
       </body>
     </html>

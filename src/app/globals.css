@@ -2,108 +2,39 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-label: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --ivory: #F2EEE7;
-  --periwinkle: #A8B8FF;
-  --coral: #F47C5A;
-  --sage: #B9D9A8;
-  --graphite: #202124;
+  --bg-obsidian: #09090B;
+  --bg-surface: #111114;
+  --text-white: #FFFFFF;
+  --text-muted: #8E8E98;
+  --accent-red: #FF3B30;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #F2EEE7;
-  color: #202124;
+  background-color: #09090B;
+  color: #FFFFFF;
 }
 
 body {
-  background-color: #F2EEE7;
-  color: #202124;
+  background-color: #09090B;
+  color: #FFFFFF;
   overflow-x: clip;
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 800;
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
 .font-label {
   font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Neo-brutalist subtle sharp shadows */
-.editorial-shadow {
-  box-shadow: 4px 4px 0px #202124;
-}
-
-.editorial-shadow-sm {
-  box-shadow: 3px 3px 0px #202124;
-}
-
-.editorial-shadow-ivory {
-  box-shadow: 4px 4px 0px #F2EEE7;
-}
-
-/* Animated gradient text */
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-gradient-text {
-  background: linear-gradient(90deg, #F47C5A, #6D7CE8, #202124, #F47C5A);
-  background-size: 240% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-shift 6s ease infinite;
-}
-
-/* Soft floating accent blobs */
-@keyframes float-blob-1 {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(28px, -18px) scale(1.05);
-  }
-  66% {
-    transform: translate(-16px, 16px) scale(0.96);
-  }
-}
-
-@keyframes float-blob-2 {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(-24px, 20px) scale(0.95);
-  }
-  66% {
-    transform: translate(20px, -14px) scale(1.04);
-  }
-}
-
-.animate-blob-1 {
-  animation: float-blob-1 14s ease-in-out infinite;
-}
-
-.animate-blob-2 {
-  animation: float-blob-2 17s ease-in-out infinite;
-}
-
-/* Infinite marquee strip */
+/* Marquee animation */
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);
@@ -116,17 +47,50 @@ h1, h2, h3, h4, .font-display {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 28s linear infinite;
+  animation: marquee-scroll 18s linear infinite;
 }
 
-.marquee-wrapper:hover .animate-marquee {
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-slow {
   animation-play-state: paused;
 }
 
-/* Scroll reveal utility */
+/* Soft floating atmospheric blobs */
+@keyframes float-blob-1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(28px, -20px) scale(1.06);
+  }
+}
+
+@keyframes float-blob-2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-24px, 22px) scale(0.95);
+  }
+}
+
+.animate-blob-1 {
+  animation: float-blob-1 14s ease-in-out infinite;
+}
+
+.animate-blob-2 {
+  animation: float-blob-2 17s ease-in-out infinite;
+}
+
+/* Scroll reveal */
 .reveal-section {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(20px);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -138,20 +102,19 @@ h1, h2, h3, h4, .font-display {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F2EEE7;
+  background: #09090B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #202124;
-  border-radius: 0px;
+  background: #27272A;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #F47C5A;
+  background: #FF3B30;
 }
 
 /* Respect prefers-reduced-motion */
@@ -160,10 +123,10 @@ h1, h2, h3, h4, .font-display {
     scroll-behavior: auto;
   }
 
-  .animate-gradient-text,
+  .animate-marquee,
+  .animate-marquee-slow,
   .animate-blob-1,
-  .animate-blob-2,
-  .animate-marquee {
+  .animate-blob-2 {
     animation: none !important;
   }
 

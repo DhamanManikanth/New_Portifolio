@@ -1,20 +1,14 @@
 import React from "react";
-import {
-  ArrowUpRight,
-  Bot,
-  Clapperboard,
-  Code2,
-  Film,
-  Layers,
-  MapPin,
-  Palette,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   CursorGlow,
   Navbar,
   ProjectItem,
+  RecognitionItem,
+  RecognitionList,
   RevealSection,
+  ToolkitItem,
+  ToolkitSwitcher,
   VideoReelItem,
   VisualItem,
   WorkShowcase,
@@ -22,86 +16,67 @@ import {
 
 // ============================================================================
 // PROJECTS DATA — Paste your video or live project URLs into `videoUrl` below.
-// Leave `videoUrl: ""` to display "Link coming soon".
 // ============================================================================
 const PROJECTS: ProjectItem[] = [
   {
-    id: "manify-media",
-    title: "Manify Media: Sample Reels",
-    category: "Agency · AI Commercials",
-    description:
-      "AI-generated commercials, brand reels, and creative media showcase for Manify Media.",
-    videoUrl: "https://manify-media.vercel.app/",
-    thumbnail: "/images/thumb-brand-reel.jpg",
-    cardBg: "bg-[#A8B8FF]",
-    cardText: "text-[#202124]",
-    accentLabel: "LIVE AGENCY",
-    durationOrTag: "Showcase",
-  },
-  {
-    id: "adbranzia",
-    title: 'AdBranzia: "Nearby, Not Nowhere"',
-    category: "Ad Campaign · Storyline-Driven",
-    description:
-      "Storyline-driven AI commercial campaign crafted for hyper-local brand discovery.",
-    videoUrl: "/videos/adbranzia-reel-1.mp4",
-    thumbnail: "/images/thumb-adbranzia-1.jpg",
-    cardBg: "bg-[#F47C5A]",
-    cardText: "text-[#202124]",
-    accentLabel: "CAMPAIGN",
-    durationOrTag: "AI Film",
-  },
-  {
-    id: "telugu-school-promo",
-    title: "Telugu School Promo",
-    category: "AI Video Promo · Bilingual",
-    description:
-      "~1 min promo with seamless English and Telugu dialogue and character continuity.",
-    videoUrl: "/videos/school-ai-1.mp4",
-    thumbnail: "/images/thumb-school-ai-1.jpg",
-    cardBg: "bg-[#A8B8FF]",
-    cardText: "text-[#202124]",
-    accentLabel: "ENG + TEL",
-    durationOrTag: "AI Promo",
-  },
-  {
     id: "gemini-watermark-remover",
     title: "Gemini Watermark Remover",
-    category: "AI Utility · Video & Image",
+    category: "AI Tooling",
     description:
-      "Tool that cleanly removes the Gemini watermark from both videos and images.",
+      "Local & cloud AI-watermark detector and remover for both videos and images.",
     videoUrl: "https://huggingface.co/spaces/Dhaman09/GeminiWaterMarkRemover",
     thumbnail: "/images/thumb-watermark-remover.png",
-    cardBg: "bg-[#F47C5A]",
-    cardText: "text-[#202124]",
-    accentLabel: "HUGGING FACE",
-    durationOrTag: "Live App",
+    marqueeLabel: "GEMINI WATERMARK REMOVER",
   },
   {
     id: "boutique-creations",
     title: "Boutique-Creations",
-    category: "Web Design · Business Website",
+    category: "Web Development",
     description:
-      "Responsive business website designed to present boutique collections and brand online.",
+      "Responsive business website built to showcase boutique collections and appointments online.",
     videoUrl: "https://boutique-creations.vercel.app/",
     thumbnail: "/images/thumb-boutique.png",
-    cardBg: "bg-[#A8B8FF]",
-    cardText: "text-[#202124]",
-    accentLabel: "BRAND WEB",
-    durationOrTag: "Live Site",
+    marqueeLabel: "BOUTIQUE CREATIONS",
   },
   {
     id: "edureach",
     title: "EduReach",
-    category: "Web Design · Education Platform",
+    category: "Education Web App",
     description:
-      "Clean, accessible education platform built to make learning resources easy to explore.",
+      "Accessible education platform built to help students explore programs and placements.",
     videoUrl: "https://edureach-website.vercel.app/",
     thumbnail: "/images/thumb-edureach.jpg",
-    cardBg: "bg-[#F47C5A]",
-    cardText: "text-[#202124]",
-    accentLabel: "EDUCATION",
-    durationOrTag: "Live Site",
+    marqueeLabel: "EDUREACH PLATFORM",
+  },
+  {
+    id: "manify-media",
+    title: "Manify Media",
+    category: "Agency & Production",
+    description:
+      "AI-powered creative production initiative crafting brand videos, ads, and digital experiences.",
+    videoUrl: "https://manify-media.vercel.app/",
+    thumbnail: "/images/thumb-brand-reel.jpg",
+    marqueeLabel: "MANIFY MEDIA",
+  },
+  {
+    id: "adbranzia",
+    title: 'AdBranzia: "Nearby, Not Nowhere"',
+    category: "AI Commercial",
+    description:
+      "Storyline-driven AI commercial campaign crafted for hyper-local brand discovery.",
+    videoUrl: "/videos/adbranzia-reel-1.mp4",
+    thumbnail: "/images/thumb-adbranzia-1.jpg",
+    marqueeLabel: "ADBRANZIA CAMPAIGN",
+  },
+  {
+    id: "telugu-school-promo",
+    title: "Telugu School Promo",
+    category: "Bilingual AI Promo",
+    description:
+      "Bilingual English and Telugu promotional film with character and visual continuity.",
+    videoUrl: "/videos/school-ai-1.mp4",
+    thumbnail: "/images/thumb-school-ai-1.jpg",
+    marqueeLabel: "TELUGU SCHOOL PROMO",
   },
 ];
 
@@ -217,315 +192,448 @@ const BRAND_VISUALS: VisualItem[] = [
 ];
 
 // ============================================================================
-// OTHER PORTFOLIO CONTENT
+// DEVELOPER-FIRST TOOLKIT, EXPERIENCE, PROCESS & RECOGNITION DATA
 // ============================================================================
-const MARQUEE_SKILLS = [
-  "AI Video Ads",
-  "Scriptwriting",
-  "Prompt Direction",
-  "Character Consistency",
-  "Bilingual Voice (ENG · TEL)",
-  "Posters & Brand Visuals",
-];
-
-const HERO_STATS = [
-  { value: "5+", label: "Projects delivered", accent: "bg-[#A8B8FF]" },
-  { value: "2 Languages", label: "English · Telugu", accent: "bg-[#F47C5A]" },
-  { value: "AI + Zoho", label: "Creative & Systems", accent: "bg-[#B9D9A8]" },
-];
-
-const PROCESS_STEPS = [
+const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
-    step: "01",
-    title: "Brief",
-    description:
-      "Lock in brand goals, target audience, language (English / Telugu), and visual mood.",
-    accent: "bg-[#A8B8FF]",
-  },
-  {
-    step: "02",
-    title: "Script",
-    description:
-      "Write tight, story-first scripts with scene-by-scene beats and dialogue pacing.",
-    accent: "bg-[#F47C5A]",
-  },
-  {
-    step: "03",
-    title: "Prompt",
-    description:
-      "Direct AI frames with consistent characters, lighting, and cinematic framing.",
-    accent: "bg-[#B9D9A8]",
-  },
-  {
-    step: "04",
-    title: "Edit & Voice",
-    description:
-      "Assemble cuts, direct English and Telugu voiceovers, and polish color and rhythm.",
-    accent: "bg-[#F2EEE7]",
-  },
-  {
-    step: "05",
-    title: "Deliver",
-    description:
-      "Ship ready-to-publish ads, reels, and campaign visuals tailored to your platforms.",
-    accent: "bg-[#A8B8FF]",
-  },
-];
-
-const EXPERIENCE_TIMELINE = [
-  {
-    role: "Co-Founder, AI Creative Producer",
-    org: "Manify Media",
-    period: "Present",
-    highlight: "AI Video Production & Direction",
-    points: [
-      "Directing AI-generated commercials, promos, and reels in English and Telugu",
-      "Building character-consistent storytelling workflows and client brand visuals",
-    ],
-    cardBg: "bg-[#A8B8FF]",
-    tiltClass: "lg:-rotate-1",
-  },
-  {
-    role: "Designer & AI Learner",
-    org: "Repeatless",
-    period: "Experience · Remote",
-    highlight: "Startup by Instagram Creator",
-    points: [
-      "Handling brand and platform interface visuals for an AI automation startup",
-      "Learning AI agent workflows and collaborating directly with creators on product",
-    ],
-    cardBg: "bg-[#F47C5A]",
-    tiltClass: "lg:rotate-1",
-  },
-  {
-    role: "Zoho Developer",
-    org: "Eva Software Solutions",
-    period: "7 months",
-    highlight: "Enterprise Systems & Automation",
-    points: [
-      "Configured solutions across Zoho Creator, CRM, Analytics, Books, and Bookings",
-      "Built workflow automations, reports, dashboards, and technical documentation",
-    ],
-    cardBg: "bg-[#B9D9A8]",
-    tiltClass: "lg:-rotate-1",
-  },
-];
-
-const TOOLKIT_CARDS = [
-  {
-    number: "01",
-    title: "AI VIDEO",
-    subtitle: "From blank page to frame-locked cinema.",
-    tagline: "STORY-FIRST. CHARACTER-LOCKED.",
-    icon: Film,
-    cardBg: "bg-[#F2EEE7]",
-    chipBg: "bg-[#A8B8FF]",
+    id: "zoho-automation",
+    title: "BUSINESS APPS & AUTOMATION",
+    highlightTitle: "Zoho Ecosystem & Workflow Automation",
+    summary:
+      "Developing and customizing business applications in Zoho Creator with Deluge scripting, custom functions, workflow rules, API integration, and cross-app connections—alongside n8n and Make to eliminate repetitive manual processes.",
+    phase1: "Zoho Suite: Creator, CRM, Books, Analytics",
+    phase2: "Automation: Deluge, APIs, n8n, Make",
     chips: [
-      "Google Flow",
-      "Prompt Writing",
-      "Storyboarding",
-      "Voiceover Direction",
-      "Character Continuity",
-    ],
-  },
-  {
-    number: "02",
-    title: "DESIGN",
-    subtitle: "Visuals that stop the scroll and stay memorable.",
-    tagline: "CLEAN. CINEMATIC. NO NOISE.",
-    icon: Palette,
-    cardBg: "bg-[#F2EEE7]",
-    chipBg: "bg-[#F47C5A]",
-    chips: ["Posters", "Reels", "Brand Visuals", "UI Visuals"],
-  },
-  {
-    number: "03",
-    title: "AI WEB & AGENTS",
-    subtitle: "Rapid web launches and automated workflows.",
-    tagline: "FAST BUILDS. SMART AUTOMATION.",
-    icon: Bot,
-    cardBg: "bg-[#F2EEE7]",
-    chipBg: "bg-[#A8B8FF]",
-    chips: [
-      "Lovable.dev",
-      "Framer AI",
-      "Base44",
-      "Wix",
+      "Zoho Creator",
+      "Deluge Scripting",
+      "Zoho CRM",
+      "Zoho Books",
+      "Zoho Analytics",
+      "Zoho Bookings",
+      "Zoho Inventory",
+      "Zoho Writer & Mail",
+      "API Integration",
       "n8n",
+      "Make",
+    ],
+  },
+  {
+    id: "programming-data",
+    title: "PROGRAMMING & DATA",
+    highlightTitle: "Python, C++ & Data Foundations",
+    summary:
+      "Programming foundation in Python and C++, exploring NumPy, Pandas, Scikit-learn, SQL, data structures and algorithms (DSA), and machine learning concepts to build intelligent AI-driven applications.",
+    phase1: "Languages: Python, C++, SQL, JS",
+    phase2: "Data & ML: NumPy, Pandas, Scikit-learn",
+    chips: [
+      "Python",
+      "C++",
+      "NumPy",
+      "Pandas",
+      "Scikit-learn",
+      "SQL",
+      "Data Structures & Algorithms",
+      "HTML / CSS / JS",
+    ],
+  },
+  {
+    id: "ai-genai",
+    title: "AI & GENERATIVE AI",
+    highlightTitle: "Practical AI Systems & GenAI Workflows",
+    summary:
+      "Exploring how generative AI moves beyond experimentation into practical business workflows and products—combining Claude API, MCP servers, Google Gemini, Google Flow, Veo, Nano Banana Pro, Kling, and Runway.",
+    phase1: "LLMs & Agents: Claude API, MCP, Gemini",
+    phase2: "GenAI Video: Veo, Flow, Kling, Runway",
+    chips: [
+      "Claude API & MCP",
+      "Google Gemini",
+      "Google Flow",
+      "Veo",
+      "Nano Banana Pro",
+      "Kling",
+      "Runway",
+      "Prompt Engineering",
+    ],
+  },
+  {
+    id: "ai-dev-tools",
+    title: "AI-ASSISTED DEV",
+    highlightTitle: "Rapid Prototyping & Software Tooling",
+    summary:
+      "Using modern AI-assisted development platforms to accelerate requirements analysis, code generation, UI building, and functional product prototyping.",
+    phase1: "IDEs & Agents: Cursor, Antigravity",
+    phase2: "Prototyping: Replit, Lovable.dev, Base44",
+    chips: [
+      "Cursor",
+      "Google Antigravity",
+      "Replit",
+      "Lovable.dev",
+      "Base44",
+      "Framer AI",
       "OpenAI Assistants",
     ],
   },
   {
-    number: "04",
-    title: "DEV & ZOHO",
-    subtitle: "Structured code and business-grade systems.",
-    tagline: "BUILT TO RUN IN THE REAL WORLD.",
-    icon: Code2,
-    cardBg: "bg-[#F2EEE7]",
-    chipBg: "bg-[#F47C5A]",
+    id: "creative-media",
+    title: "CREATIVE PRODUCTION",
+    highlightTitle: "Digital Media, Video & Brand Visuals",
+    summary:
+      "Combining creative direction with technology at Manify Media—producing AI-powered advertisements, product visuals, posters, and bilingual (English & Telugu) video content.",
+    phase1: "Editing & Design: Premiere Pro, Canva, CapCut",
+    phase2: "Production: Ads, Brand Visuals, ENG & TEL",
     chips: [
-      "HTML/CSS/JS",
-      "Python",
-      "SQL",
-      "Zoho Creator",
-      "CRM",
-      "Analytics",
+      "Adobe Premiere Pro",
+      "Canva",
+      "CapCut",
+      "AI Video Ads",
+      "Visual Storytelling",
+      "Posters & Brand Visuals",
+      "English & Telugu",
     ],
   },
 ];
 
-const CONTACT_LINKS = [
+const PROFESSIONAL_INTERESTS = [
+  "AI Systems Development",
+  "Generative AI",
+  "AI Agents",
+  "Business Process Automation",
+  "Intelligent Workflows",
+  "Software Development",
+  "Machine Learning",
+  "Creative AI Production",
+  "Tech Entrepreneurship",
+];
+
+const PROCESS_BANNERS = [
   {
-    label: "EMAIL",
-    value: "dhaman211@gmail.com",
-    href: "mailto:dhaman211@gmail.com",
-    cardBg: "bg-[#F2EEE7] text-[#202124]",
+    step: "01",
+    title: "DISCOVER",
+    description:
+      "Understand real-world business requirements, operational bottlenecks, and creative goals before writing code or prompts.",
+    gradient: "from-[#0E162E] via-[#131129] to-[#260D14]",
   },
+  {
+    step: "02",
+    title: "ARCHITECT",
+    description:
+      "Map out data models, Deluge workflows, API integrations, or scene-by-scene scripts for clear, scalable execution.",
+    gradient: "from-[#1A1228] via-[#111118] to-[#0E1F26]",
+  },
+  {
+    step: "03",
+    title: "BUILD",
+    description:
+      "Develop Zoho Creator apps, web interfaces, AI utilities, and creative assets with hands-on iteration.",
+    gradient: "from-[#241010] via-[#121216] to-[#111D2B]",
+  },
+  {
+    step: "04",
+    title: "SHIP",
+    description:
+      "Test edge cases, refine UX, and deliver practical solutions that reduce manual work and drive measurable impact.",
+    gradient: "from-[#161026] via-[#0E0E12] to-[#290F0F]",
+  },
+];
+
+const EXPERIENCE_ROWS = [
+  {
+    period: "DEC 2025 – AUG 2026",
+    role: "ZOHO DEVELOPER INTERN",
+    org: "EVA SOFTWARE SOLUTIONS",
+    description:
+      "Developed and customized business applications using Zoho Creator, Deluge scripting, workflow automation, custom functions, and API connections across Zoho CRM, Books, Analytics, Bookings, Inventory, Writer, and Mail. Built an appointment management app that reduced manual Google Sheets dependency by ~60%.",
+  },
+  {
+    period: "2026 – PRESENT",
+    role: "CO-FOUNDER",
+    org: "MANIFY MEDIA",
+    description:
+      "Leading an AI-powered creative production initiative at the intersection of AI, creativity, and business. Handling client requirements, creative strategy, AI production workflows, advertisements, brand videos, and digital solutions in English and Telugu.",
+  },
+  {
+    period: "EXPERIENCE · REMOTE",
+    role: "DESIGNER & AI LEARNER",
+    org: "REPEATLESS",
+    description:
+      "Collaborated with a creator-led startup building AI automation workflows—handling brand visuals, platform interface design, and early-stage product workflows.",
+  },
+  {
+    period: "CAMPUS LEADERSHIP",
+    role: "EDITOR",
+    org: "GENERATIVE AI CLUB, NIAT",
+    description:
+      "Supported AI initiatives and the first NIAT club hackathon, helping students experiment with platforms like Lovable.dev and Base44 to build websites and prototypes.",
+  },
+  {
+    period: "CAMPUS TEAM",
+    role: "MARKETING TEAM",
+    org: "MEDIA COUNCIL CLUB, NIAT",
+    description:
+      "Contributed to creative communication, promotional campaigns, content presentation, and student engagement initiatives across campus.",
+  },
+];
+
+const RECOGNITIONS: RecognitionItem[] = [
+  {
+    id: "claude-dev",
+    year: "2026",
+    title: "Claude Certified Developer - Foundations",
+    subtitle:
+      "Issued by Anthropic · Build, integrate, and ship production applications and agents using Claude API, Claude Code, custom tools, and MCP servers.",
+    issuer: "ANTHROPIC · CREDLY",
+    href: "https://www.credly.com/badges/ea98e2cf-80b8-4593-a572-528ec2075992/public_url",
+    image: "/images/cert-claude-credly.png",
+    badgeText: "CERTIFICATION",
+  },
+  {
+    id: "young-turks",
+    year: "2026",
+    title: "Certificate of Merit — Naukri Young Turks",
+    subtitle:
+      "Recognized among top performers in India's largest skill contest with a 92.11 percentile score.",
+    issuer: "NAUKRI CAMPUS",
+    href: "https://www.naukri.com/campus/certificates/young_turks26_round_1_achievement/v0/6acf49004e85f92659e62aad",
+    image: "/images/cert-young-turks.jpg",
+    badgeText: "92.11%",
+  },
+  {
+    id: "genai-editor",
+    year: "2024 – 2026",
+    title: "Certificate of Appreciation — Editor (Creative & Content)",
+    subtitle:
+      "Honored for creative direction, content impact, and student leadership in the NIAT Generative AI Club.",
+    issuer: "NIAT GENAI CLUB",
+    href: "https://drive.google.com/file/d/1tV223b80yVN8W7abUEP_VpZzMkUkk7oN/view?usp=sharing",
+    image: "/images/cert-genai-club.jpg",
+  },
+];
+
+const CONTACT_LINKS = [
+  { label: "EMAIL", value: "dhaman211@gmail.com", href: "mailto:dhaman211@gmail.com" },
   {
     label: "LINKEDIN",
     value: "dhaman-manikanth-goli",
     href: "https://www.linkedin.com/in/dhaman-manikanth-goli",
-    cardBg: "bg-[#A8B8FF] text-[#202124]",
   },
   {
     label: "INSTAGRAM",
     value: "@dhaman_manikanth",
     href: "https://www.instagram.com/dhaman_manikanth/",
-    cardBg: "bg-[#F47C5A] text-[#202124]",
   },
   {
     label: "YOUTUBE",
     value: "@Dhaman_explores",
     href: "https://www.youtube.com/@Dhaman_explores",
-    cardBg: "bg-[#B9D9A8] text-[#202124]",
   },
 ];
 
+function SectionHeader({
+  index,
+  label,
+}: {
+  index: string;
+  label: string;
+}) {
+  return (
+    <div className="mb-10 flex items-center justify-between border-b border-white/10 pb-3 font-label text-[11px] font-bold uppercase tracking-[0.2em]">
+      <span className="text-[#8E8E98]">·{index}</span>
+      <span className="text-[#FF3B30]">{label}</span>
+      <span className="text-[#8E8E98]">© 2026</span>
+    </div>
+  );
+}
+
 export default function PortfolioPage() {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#F2EEE7] text-[#202124]">
-      {/* Subtle cursor-following tint */}
+    <div className="relative min-h-screen overflow-x-clip bg-[#09090B] text-white">
       <CursorGlow />
-
-      {/* 1. Sticky Warm Ivory Navbar */}
       <Navbar />
 
       <main className="relative z-10">
-        {/* 2. Hero Section — Warm Ivory (#F2EEE7) */}
-        <section className="relative overflow-hidden border-b-2 border-[#202124] bg-[#F2EEE7] px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-20">
-          {/* Soft floating Periwinkle & Coral blobs */}
+        {/* HERO — Edge-to-Edge Condensed Name + Atmospheric Backdrop (00:00-00:02) */}
+        <section className="relative overflow-hidden border-b border-white/10 px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-12">
+          {/* Atmospheric Crimson & Cobalt Glows */}
           <div
             aria-hidden="true"
-            className="animate-blob-1 pointer-events-none absolute -right-24 -top-16 h-72 w-72 rounded-full bg-[#A8B8FF]/55 blur-[90px] sm:h-96 sm:w-96"
+            className="animate-blob-1 pointer-events-none absolute -right-20 -top-16 h-96 w-96 rounded-full bg-[#FF3B30]/25 blur-[140px] sm:h-[520px] sm:w-[520px]"
           />
           <div
             aria-hidden="true"
-            className="animate-blob-2 pointer-events-none absolute -left-24 bottom-4 h-72 w-72 rounded-full bg-[#F47C5A]/35 blur-[95px] sm:h-80 sm:w-80"
+            className="animate-blob-2 pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-[#2563EB]/20 blur-[130px] sm:h-[440px] sm:w-[440px]"
           />
 
-          <div className="relative mx-auto max-w-6xl">
-            <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                {/* Tag */}
-                <div className="editorial-shadow-sm inline-flex items-center gap-2 border-2 border-[#202124] bg-[#B9D9A8] px-4 py-1.5 font-label text-xs font-bold uppercase tracking-[0.14em] text-[#202124]">
-                  <span className="h-2 w-2 rounded-full bg-[#202124]" />
-                  AI Video Creative Director · Designer
+          <div className="relative mx-auto max-w-7xl">
+            {/* Giant Edge-to-Edge Condensed Name */}
+            <h1 className="font-display text-[13vw] font-extrabold uppercase leading-[0.84] tracking-tight text-white/95 sm:text-[11vw] lg:text-[9.5rem]">
+              DHAMAN MANIKANTH
+            </h1>
+
+            {/* 3-Column Role Micro-Labels */}
+            <div className="mt-4 grid grid-cols-1 gap-2 border-t border-white/15 pt-3 font-label text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8E8E98] sm:grid-cols-3">
+              <span>ZOHO &amp; SOFTWARE DEVELOPER</span>
+              <span className="sm:text-center">WORKFLOW AUTOMATION</span>
+              <span className="sm:text-right">AI CREATIVE TECHNOLOGIST</span>
+            </div>
+
+            {/* Asymmetric Bottom Hero Row */}
+            <div className="mt-14 grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <div className="inline-block bg-white p-5 text-[#09090B] sm:p-6">
+                  <p className="font-display text-2xl font-extrabold uppercase leading-[1.02] tracking-tight sm:text-3xl">
+                    BUILDING PRACTICAL SOFTWARE, WORKFLOW AUTOMATIONS, AND
+                    AI-POWERED DIGITAL SOLUTIONS.
+                  </p>
                 </div>
 
-                {/* Headline */}
-                <h1 className="mt-7 font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-[#202124] sm:text-6xl lg:text-7xl">
-                  I direct{" "}
-                  <span className="animate-gradient-text">
-                    AI into cinema.
-                  </span>
-                </h1>
-
-                {/* Subtext */}
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#202124]/80 sm:text-lg">
-                  I&apos;m Dhaman, co-founder of Manify Media. I script, prompt
-                  and direct AI-generated ads, promos and reels in English and
-                  Telugu, with characters and visuals that stay consistent from
-                  the first frame to the last.
-                </p>
-
-                {/* CTA Buttons */}
-                <div className="mt-9 flex flex-wrap items-center gap-4">
+                <div className="mt-6 flex flex-wrap items-center gap-4">
                   <a
                     href="#work"
-                    className="editorial-shadow inline-flex items-center gap-2 border-2 border-[#202124] bg-[#202124] px-6 py-3 font-label text-xs font-bold uppercase tracking-wider text-[#F2EEE7] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 sm:text-sm"
+                    className="inline-flex items-center gap-2 bg-[#FF3B30] px-6 py-3 font-label text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-[#09090B]"
                   >
-                    <Clapperboard className="h-4 w-4 text-[#F47C5A]" />
-                    See my work
+                    VIEW PROJECTS
+                    <ArrowUpRight className="h-4 w-4" />
                   </a>
-
+                  <a
+                    href="#experience"
+                    className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 font-label text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#09090B]"
+                  >
+                    EXPERIENCE
+                  </a>
                   <a
                     href="https://manify-media.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-shadow inline-flex items-center gap-2 border-2 border-[#202124] bg-[#A8B8FF] px-6 py-3 font-label text-xs font-bold uppercase tracking-wider text-[#202124] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 sm:text-sm"
+                    className="inline-flex items-center gap-2 border border-white/15 px-5 py-3 font-label text-xs font-bold uppercase tracking-[0.16em] text-[#8E8E98] transition-colors hover:border-[#FF3B30] hover:text-white"
                   >
-                    Manify Media
-                    <ArrowUpRight className="h-4 w-4" />
+                    MANIFY MEDIA
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>
 
-              {/* Asymmetric Stats Column */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
-                {HERO_STATS.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className={`editorial-shadow-sm border-2 border-[#202124] p-4 ${stat.accent}`}
-                  >
-                    <div className="font-display text-2xl font-extrabold tracking-tight text-[#202124] sm:text-3xl">
-                      {stat.value}
-                    </div>
-                    <div className="mt-0.5 font-label text-xs font-bold uppercase tracking-wider text-[#202124]/80">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
+              {/* Stacked 20 / 26 Year & Location */}
+              <div className="flex items-end justify-between lg:col-span-5 lg:justify-end lg:gap-10">
+                <div className="font-label text-[11px] uppercase tracking-[0.18em] text-[#8E8E98]">
+                  <p>B.SC. COMPUTER SCIENCE</p>
+                  <p className="mt-1 text-white">BITS PILANI · HYDERABAD</p>
+                </div>
+                <div className="font-display text-6xl font-extrabold leading-[0.82] tracking-tight text-white sm:text-8xl">
+                  20
+                  <br />
+                  26
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 3. Marquee Strip — Graphite (#202124) */}
-        <div className="marquee-wrapper overflow-hidden border-b-2 border-[#202124] bg-[#202124] py-3.5 text-[#F2EEE7]">
-          <div className="animate-marquee flex items-center gap-8 whitespace-nowrap">
-            {[...MARQUEE_SKILLS, ...MARQUEE_SKILLS, ...MARQUEE_SKILLS].map(
-              (skill, idx) => (
-                <div
-                  key={`${skill}-${idx}`}
-                  className="flex items-center gap-8 font-label text-xs font-bold uppercase tracking-[0.2em] sm:text-sm"
-                >
-                  <span>{skill}</span>
-                  <span className="text-[#F47C5A]">✦</span>
-                </div>
-              )
-            )}
-          </div>
-        </div>
-
-        {/* 4. Selected Work — Periwinkle & Coral Cards on Warm Ivory */}
+        {/* 01 · ABOUT ME (00:03-00:05 & 00:42-00:44) */}
         <RevealSection
-          id="work"
-          className="border-b-2 border-[#202124] bg-[#F2EEE7] px-5 py-20 sm:px-8 sm:py-24"
+          id="about"
+          className="border-b border-white/10 px-5 py-20 sm:px-8 sm:py-24"
         >
-          <div className="mx-auto max-w-6xl">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div>
-                <p className="font-label text-xs font-bold uppercase tracking-[0.2em] text-[#F47C5A]">
-                  Selected Work
+          <div className="mx-auto max-w-7xl">
+            <SectionHeader index="01" label="ABOUT ME" />
+
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <p className="font-label text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF3B30]">
+                  PROFILE &amp; FOCUS
                 </p>
-                <h2 className="mt-2 font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-tight text-[#202124] sm:text-5xl">
-                  Directed, designed &amp; shipped.
+                <h2 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl">
+                  LEARNING BY DOING. TURNING IDEAS INTO PRACTICAL OUTCOMES.
                 </h2>
               </div>
 
-              <p className="max-w-sm border-l-2 border-[#202124] pl-4 text-sm font-medium leading-relaxed text-[#202124]/75">
-                AI commercials, bilingual promos, creative tools, and web
-                builds. Click any card to watch or explore.
+              <div className="lg:col-span-8">
+                <p className="font-display text-2xl font-bold uppercase leading-[1.15] tracking-wide text-white/95 sm:text-3xl">
+                  My professional journey is driven by my interest in
+                  technology, business problem-solving, and building practical
+                  solutions using emerging technologies.
+                </p>
+                <p className="mt-5 text-sm leading-relaxed text-[#8E8E98] sm:text-base">
+                  I have explored different areas of the technology industry —
+                  from business application development in the Zoho ecosystem
+                  and workflow automation to generative AI, web platforms, and
+                  creative production. I believe technology is most valuable
+                  when it creates real impact, and I approach every opportunity
+                  with curiosity, hands-on experimentation, and a strong focus
+                  on execution.
+                </p>
+
+                {/* Areas of Professional Interest */}
+                <div className="mt-7">
+                  <p className="font-label text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF3B30]">
+                    AREAS OF PROFESSIONAL INTEREST
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {PROFESSIONAL_INTERESTS.map((interest) => (
+                      <span
+                        key={interest}
+                        className="border border-white/15 bg-[#111114] px-3 py-1.5 font-label text-[11px] font-semibold uppercase tracking-wider text-white/90"
+                      >
+                        {interest}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 4-Column Stat Strip matching 00:43 */}
+                <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4">
+                  <div>
+                    <div className="font-display text-4xl font-extrabold text-white sm:text-5xl">
+                      60%
+                    </div>
+                    <p className="mt-1 font-label text-[11px] uppercase tracking-wider text-[#8E8E98]">
+                      Manual sheets reduced
+                    </p>
+                  </div>
+                  <div>
+                    <div className="font-display text-4xl font-extrabold text-white sm:text-5xl">
+                      6+
+                    </div>
+                    <p className="mt-1 font-label text-[11px] uppercase tracking-wider text-[#8E8E98]">
+                      Apps &amp; projects shipped
+                    </p>
+                  </div>
+                  <div>
+                    <div className="font-display text-4xl font-extrabold text-white sm:text-5xl">
+                      8+
+                    </div>
+                    <p className="mt-1 font-label text-[11px] uppercase tracking-wider text-[#8E8E98]">
+                      Zoho apps integrated
+                    </p>
+                  </div>
+                  <div>
+                    <div className="font-display text-4xl font-extrabold text-white sm:text-5xl">
+                      2
+                    </div>
+                    <p className="mt-1 font-label text-[11px] uppercase tracking-wider text-[#8E8E98]">
+                      Languages (ENG · TEL)
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </RevealSection>
+
+        {/* 02 · SELECTED WORK & VAULT (00:12-00:14) */}
+        <RevealSection
+          id="work"
+          className="border-b border-white/10 px-5 py-20 sm:px-8 sm:py-24"
+        >
+          <div className="mx-auto max-w-7xl">
+            <SectionHeader index="02" label="SELECTED WORK" />
+
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-6xl">
+                PROJECTS &amp; PRODUCTIONS
+              </h2>
+              <p className="max-w-sm text-sm text-[#8E8E98]">
+                Developer tools, web platforms, and AI creative productions.
+                Hover any card and click to explore.
               </p>
             </div>
 
@@ -537,37 +645,41 @@ export default function PortfolioPage() {
           </div>
         </RevealSection>
 
-        {/* 5. Process (5 Numbered Steps) — Graphite (#202124) */}
+        {/* 03 · INTERACTIVE CAPABILITIES & TOOLKIT (00:15-00:21) */}
+        <RevealSection
+          id="toolkit"
+          className="border-b border-white/10 px-5 py-20 sm:px-8 sm:py-24"
+        >
+          <div className="mx-auto max-w-7xl">
+            <SectionHeader index="03" label="CAPABILITIES & STACK" />
+            <ToolkitSwitcher items={TOOLKIT_ITEMS} />
+          </div>
+        </RevealSection>
+
+        {/* 04 · MY PROCESS BANNERS (00:22-00:27) */}
         <RevealSection
           id="process"
-          className="border-b-2 border-[#202124] bg-[#202124] px-5 py-20 text-[#F2EEE7] sm:px-8 sm:py-24"
+          className="border-b border-white/10 px-5 py-20 sm:px-8 sm:py-24"
         >
-          <div className="mx-auto max-w-6xl">
-            <div className="max-w-2xl">
-              <p className="font-label text-xs font-bold uppercase tracking-[0.2em] text-[#B9D9A8]">
-                Workflow
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-[#F2EEE7] sm:text-5xl">
-                How a brief becomes a film.
-              </h2>
-            </div>
+          <div className="mx-auto max-w-7xl">
+            <SectionHeader index="04" label="MY PROCESS" />
 
-            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-              {PROCESS_STEPS.map((item, idx) => (
+            <div className="space-y-4">
+              {PROCESS_BANNERS.map((item) => (
                 <div
                   key={item.step}
-                  className={`editorial-shadow-ivory flex flex-col justify-between border-2 border-[#F2EEE7] p-5 text-[#202124] transition-transform duration-200 hover:-translate-y-1 ${
-                    item.accent
-                  } ${idx % 2 === 1 ? "lg:translate-y-3" : ""}`}
+                  className={`relative overflow-hidden border border-white/10 bg-gradient-to-r p-7 sm:p-10 ${item.gradient}`}
                 >
-                  <div>
-                    <span className="font-label text-2xl font-bold">
-                      {item.step}.
-                    </span>
-                    <h3 className="mt-3 font-display text-xl font-extrabold uppercase">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm font-medium leading-relaxed text-[#202124]/85">
+                  <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                    <div>
+                      <span className="font-display text-6xl font-extrabold leading-none text-white sm:text-7xl">
+                        {item.step}
+                      </span>
+                      <h3 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="max-w-md text-sm leading-relaxed text-[#C4C4CC]">
                       {item.description}
                     </p>
                   </div>
@@ -577,336 +689,91 @@ export default function PortfolioPage() {
           </div>
         </RevealSection>
 
-        {/* 6. About & Experience Timeline — Warm Ivory (#F2EEE7) */}
+        {/* 05 · PROFESSIONAL EXPERIENCE (00:46) */}
         <RevealSection
-          id="about"
-          className="border-b-2 border-[#202124] bg-[#F2EEE7] px-5 py-20 sm:px-8 sm:py-24"
+          id="experience"
+          className="border-b border-white/10 px-5 py-20 sm:px-8 sm:py-24"
         >
-          <div className="mx-auto max-w-6xl">
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-              {/* Left Column */}
-              <div className="lg:col-span-4">
-                <h2 className="font-display text-5xl font-extrabold uppercase leading-[0.94] tracking-tight text-[#202124] sm:text-6xl">
-                  ABOUT
-                  <br />
-                  ME<span className="text-[#F47C5A]">.</span>
-                </h2>
-                <div className="mt-5 h-2 w-24 border border-[#202124] bg-[#A8B8FF]" />
-                <p className="mt-6 font-label text-xs font-bold uppercase tracking-wider text-[#202124]/75">
-                  B.Sc. Computer Science · BITS Pilani
-                  <br />
-                  Aug 2024 – Aug 2027 · Hyderabad, India
-                </p>
-              </div>
+          <div className="mx-auto max-w-7xl">
+            <SectionHeader index="05" label="PROFESSIONAL EXPERIENCE" />
 
-              {/* Right Column */}
-              <div className="lg:col-span-8">
-                <p className="font-display text-2xl font-extrabold leading-snug text-[#202124] sm:text-3xl">
-                  I&apos;m Dhaman — a Computer Science student at BITS Pilani
-                  who loves storytelling with AI.
-                </p>
-                <p className="mt-4 text-base font-medium leading-relaxed text-[#202124]/80">
-                  I direct AI-generated video ads and promos, design brand
-                  visuals, and build websites and automation tools. Alongside
-                  creative direction, I&apos;m a Zoho Developer experienced in
-                  building applications, dashboards, and workflows across the
-                  Zoho ecosystem.
-                </p>
-                <p className="mt-4 text-base font-medium leading-relaxed text-[#202124]/80">
-                  Beyond client work, I&apos;ve served as Hackathon Coordinator
-                  and Editor for the NIAT GenAI Club and contributed to campus
-                  campaigns with the Media Council Club — mentoring peers on
-                  AI tools and applying technology to storytelling, education,
-                  and cross-cultural creative projects.
-                </p>
-
-                {/* Experience Timeline Cards */}
-                <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-                  {EXPERIENCE_TIMELINE.map((exp) => (
-                    <div
-                      key={exp.org}
-                      className={`editorial-shadow flex flex-col justify-between border-2 border-[#202124] p-5 text-[#202124] transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 ${exp.cardBg} ${exp.tiltClass}`}
-                    >
-                      <div>
-                        <span className="inline-block border-2 border-[#202124] bg-[#F2EEE7] px-2.5 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]">
-                          {exp.period}
-                        </span>
-                        <h3 className="mt-4 font-display text-lg font-extrabold leading-snug">
-                          {exp.role}
-                        </h3>
-                        <p className="mt-1 text-xs font-bold opacity-80">
-                          {exp.highlight}
-                        </p>
-
-                        <ul className="mt-4 space-y-2 text-xs font-medium leading-relaxed">
-                          {exp.points.map((pt) => (
-                            <li key={pt} className="flex gap-2">
-                              <span className="font-bold">→</span>
-                              <span>{pt}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="mt-5 border-t-2 border-[#202124]/25 pt-3 font-label text-xs font-bold uppercase tracking-wider">
-                        {exp.org}
-                      </div>
-                    </div>
-                  ))}
+            <div className="divide-y divide-white/10 border-y border-white/10">
+              {EXPERIENCE_ROWS.map((exp) => (
+                <div
+                  key={`${exp.org}-${exp.role}`}
+                  className="grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:gap-8"
+                >
+                  <div className="font-label text-xs font-bold uppercase tracking-[0.16em] text-[#8E8E98] md:col-span-3">
+                    {exp.period}
+                  </div>
+                  <div className="md:col-span-6">
+                    <h3 className="font-display text-2xl font-extrabold uppercase tracking-wide text-white sm:text-3xl">
+                      {exp.role}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#8E8E98]">
+                      {exp.description}
+                    </p>
+                  </div>
+                  <div className="font-label text-xs font-bold uppercase tracking-[0.16em] text-[#FF3B30] md:col-span-3 md:text-right">
+                    {exp.org}
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </RevealSection>
 
-        {/* 7. Toolkit & Recognition — Sage Green (#B9D9A8) */}
+        {/* 06 · RECOGNITION & CREDENTIALS (00:54) */}
         <RevealSection
-          id="toolkit"
-          className="border-b-2 border-[#202124] bg-[#B9D9A8] px-5 py-20 text-[#202124] sm:px-8 sm:py-24"
+          id="recognition"
+          className="border-b border-white/10 px-5 py-20 sm:px-8 sm:py-24"
         >
-          <div className="mx-auto max-w-6xl">
-            <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="font-label text-xs font-bold uppercase tracking-[0.2em] text-[#202124]/75">
-                  Skills &amp; Toolkit
-                </p>
-                <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-[#202124] sm:text-5xl">
-                  The stack behind the scenes.
-                </h2>
-              </div>
-            </div>
+          <div className="mx-auto max-w-7xl">
+            <SectionHeader index="06" label="CREDENTIALS & RECOGNITION" />
+            <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+              VERIFIED CERTIFICATIONS &amp; AWARDS
+            </h2>
+            <RecognitionList items={RECOGNITIONS} />
+          </div>
+        </RevealSection>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {TOOLKIT_CARDS.map((card) => {
-                const Icon = card.icon;
-                return (
-                  <div
-                    key={card.number}
-                    className={`editorial-shadow flex flex-col justify-between border-2 border-[#202124] p-6 sm:p-8 ${card.cardBg}`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <Icon className="h-6 w-6 text-[#202124]" />
-                        <Layers className="h-4 w-4 text-[#202124]/40" />
-                      </div>
-
-                      <h3 className="mt-5 font-display text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">
-                        {card.number}. {card.title}
-                      </h3>
-                      <p className="mt-2 text-sm font-medium text-[#202124]/75">
-                        {card.subtitle}
-                      </p>
-
-                      {/* Chips */}
-                      <div className="mt-6 flex flex-wrap gap-2">
-                        {card.chips.map((chip) => (
-                          <span
-                            key={chip}
-                            className={`border-2 border-[#202124] px-3 py-1 font-label text-xs font-bold uppercase tracking-wide text-[#202124] ${card.chipBg}`}
-                          >
-                            {chip}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-8 border-t-2 border-[#202124]/20 pt-4 font-label text-xs font-bold uppercase tracking-widest text-[#202124]/75">
-                      {card.tagline}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Recognition & Certifications */}
-            <div className="mt-12">
-              <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        {/* PRE-FOOTER CTA & CONTACT (00:34-00:37 & 01:04-01:07) */}
+        <RevealSection id="contact" className="px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-7xl">
+            {/* Dramatic Crimson/Dark Banner */}
+            <div className="relative mb-16 overflow-hidden border border-white/15 bg-gradient-to-r from-[#140A12] via-[#2B0C14] to-[#FF3B30]/35 p-8 sm:p-14">
+              <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
                 <div>
-                  <p className="font-label text-xs font-bold uppercase tracking-[0.2em] text-[#202124]/75">
-                    Certifications &amp; Recognition
+                  <p className="font-label text-xs font-bold uppercase tracking-[0.2em] text-[#FF3B30]">
+                    / OPEN FOR OPPORTUNITIES
                   </p>
-                  <h3 className="mt-1 font-display text-2xl font-extrabold uppercase tracking-tight text-[#202124] sm:text-3xl">
-                    Verified credentials &amp; awards.
-                  </h3>
+                  <h2 className="mt-2 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-white sm:text-6xl">
+                    LET&apos;S BUILD SOMETHING PRACTICAL.
+                  </h2>
                 </div>
-              </div>
-
-              {/* Featured Anthropic Credential */}
-              <div className="editorial-shadow border-2 border-[#202124] bg-[#F2EEE7] p-6 sm:p-8">
-                <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-                  <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                    <div className="h-24 w-24 shrink-0 overflow-hidden border-2 border-[#202124] bg-white p-1.5 editorial-shadow-sm">
-                      <img
-                        src="/images/badge-claude-dev.png"
-                        alt="Claude Certified Developer - Foundations Badge"
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="border-2 border-[#202124] bg-[#F47C5A] px-2.5 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]">
-                          Certification
-                        </span>
-                        <span className="border-2 border-[#202124] bg-[#A8B8FF] px-2.5 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]">
-                          Foundational
-                        </span>
-                      </div>
-                      <h4 className="mt-2 font-display text-xl font-extrabold text-[#202124] sm:text-2xl">
-                        Claude Certified Developer - Foundations
-                      </h4>
-                      <p className="mt-1 font-label text-xs font-bold uppercase tracking-wider text-[#202124]/75">
-                        Issued by{" "}
-                        <a
-                          href="https://www.credly.com/org/anthropic"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-2 underline-offset-2 hover:text-[#F47C5A]"
-                        >
-                          Anthropic
-                        </a>
-                      </p>
-                      <p className="mt-2.5 max-w-2xl text-sm font-medium leading-relaxed text-[#202124]/80">
-                        The Claude Certified Developer – Foundations credential
-                        is designed for developers. Earners can build,
-                        integrate, and ship production applications and agents
-                        on Claude using the Claude API, Claude Code, custom
-                        tools, and MCP servers.
-                      </p>
-                    </div>
-                  </div>
-
-                  <a
-                    href="https://www.credly.com/badges/ea98e2cf-80b8-4593-a572-528ec2075992/public_url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="editorial-shadow-sm inline-flex shrink-0 items-center gap-2 self-start border-2 border-[#202124] bg-[#202124] px-4 py-2.5 font-label text-xs font-bold uppercase tracking-wider text-[#F2EEE7] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 md:self-center"
-                  >
-                    Verify Credential
-                    <ArrowUpRight className="h-4 w-4 text-[#F47C5A]" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Additional Certificates Grid */}
-              <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-                {/* Claude Credly Credential Screenshot */}
                 <a
-                  href="https://www.credly.com/badges/ea98e2cf-80b8-4593-a572-528ec2075992/public_url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="editorial-shadow group flex flex-col justify-between overflow-hidden border-2 border-[#202124] bg-[#F2EEE7] transition-transform duration-200 hover:-translate-y-1"
+                  href="mailto:dhaman211@gmail.com"
+                  className="inline-flex shrink-0 items-center gap-2 self-start bg-white px-6 py-3.5 font-label text-xs font-bold uppercase tracking-[0.16em] text-[#09090B] transition-colors hover:bg-[#FF3B30] hover:text-white sm:self-center"
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#202124] bg-white">
-                    <img
-                      src="/images/cert-claude-credly.png"
-                      alt="Claude Certified Developer - Foundations Credential"
-                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-2 p-4">
-                    <div>
-                      <span className="font-label text-[10px] font-bold uppercase tracking-wider text-[#F47C5A]">
-                        Anthropic · Credly
-                      </span>
-                      <h4 className="mt-1 font-display text-base font-extrabold text-[#202124]">
-                        Claude Certified Developer
-                      </h4>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#202124]" />
-                  </div>
-                </a>
-
-                {/* Naukri Young Turks 2026 */}
-                <a
-                  href="https://www.naukri.com/campus/certificates/young_turks26_round_1_achievement/v0/6acf49004e85f92659e62aad"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="editorial-shadow group flex flex-col justify-between overflow-hidden border-2 border-[#202124] bg-[#F2EEE7] transition-transform duration-200 hover:-translate-y-1"
-                >
-                  <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#202124] bg-white">
-                    <img
-                      src="/images/cert-young-turks.jpg"
-                      alt="Certificate of Merit - Naukri Campus Young Turks 2026"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-2 p-4">
-                    <div>
-                      <span className="font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]/70">
-                        Naukri Young Turks 2026
-                      </span>
-                      <h4 className="mt-0.5 font-display text-base font-extrabold text-[#202124]">
-                        Certificate of Merit
-                      </h4>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex shrink-0 items-center gap-1 border-2 border-[#202124] bg-[#A8B8FF] px-2.5 py-1 font-label text-xs font-bold text-[#202124]">
-                        <Sparkles className="h-3.5 w-3.5" />
-                        92.11
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#202124]" />
-                    </div>
-                  </div>
-                </a>
-
-                {/* NIAT GenAI Club Certificate */}
-                <a
-                  href="https://drive.google.com/file/d/1tV223b80yVN8W7abUEP_VpZzMkUkk7oN/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="editorial-shadow group flex flex-col justify-between overflow-hidden border-2 border-[#202124] bg-[#F2EEE7] transition-transform duration-200 hover:-translate-y-1"
-                >
-                  <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#202124] bg-white">
-                    <img
-                      src="/images/cert-genai-club.jpg"
-                      alt="Certificate of Appreciation - NIAT GenAI Club"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-2 p-4">
-                    <div>
-                      <span className="font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]/70">
-                        NIAT GenAI Club · 2024–2026
-                      </span>
-                      <h4 className="mt-0.5 font-display text-base font-extrabold text-[#202124]">
-                        Editor — Creative &amp; Content
-                      </h4>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#202124]" />
-                  </div>
+                  GET IN TOUCH
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
-          </div>
-        </RevealSection>
 
-        {/* 8. Contact Section — Periwinkle & Coral Editorial Split */}
-        <RevealSection
-          id="contact"
-          className="bg-[#A8B8FF] px-5 py-20 text-[#202124] sm:px-8 sm:py-28"
-        >
-          <div className="mx-auto max-w-6xl">
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-              {/* Left Column */}
-              <div className="lg:col-span-6">
-                <h2 className="font-display text-5xl font-extrabold uppercase leading-[0.94] tracking-tight text-[#202124] sm:text-6xl lg:text-7xl">
-                  HAVE A
-                  <br />
-                  STORY?
-                  <br />
-                  LET&apos;S
-                  <br />
-                  FILM IT.
-                </h2>
-                <div className="mt-6 h-2 w-16 bg-[#202124]" />
-                <div className="editorial-shadow-sm mt-8 inline-flex -rotate-2 items-center gap-3 border-2 border-[#202124] bg-[#F2EEE7] px-5 py-3 font-label text-sm font-bold uppercase tracking-wider text-[#202124]">
-                  <MapPin className="h-4 w-4 shrink-0 text-[#F47C5A]" />
-                  <span>OPEN FOR PROJECTS · ENGLISH &amp; TELUGU</span>
-                </div>
+            {/* Split Contact Links */}
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <h3 className="font-display text-5xl font-extrabold uppercase tracking-tight text-white sm:text-6xl">
+                  LET&apos;S TALK
+                </h3>
+                <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#8E8E98]">
+                  Available for Zoho development, software/web engineering,
+                  workflow automation, and AI creative collaborations.
+                </p>
               </div>
 
-              {/* Right Column — Stacked Rectangular Contact Cards */}
-              <div className="flex flex-col gap-3.5 lg:col-span-6">
+              <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-7">
                 {CONTACT_LINKS.map((item) => (
                   <a
                     key={item.label}
@@ -919,17 +786,17 @@ export default function PortfolioPage() {
                         ? undefined
                         : "noopener noreferrer"
                     }
-                    className={`editorial-shadow group flex items-center justify-between border-2 border-[#202124] px-6 py-4 transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 ${item.cardBg}`}
+                    className="group flex items-center justify-between py-4 transition-colors hover:bg-white/[0.02]"
                   >
                     <div>
-                      <span className="block font-label text-[10px] font-bold uppercase tracking-[0.2em] opacity-70">
+                      <span className="block font-label text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E8E98]">
                         {item.label}
                       </span>
-                      <span className="mt-0.5 block font-display text-base font-extrabold sm:text-lg">
+                      <span className="mt-0.5 block font-display text-xl font-bold uppercase tracking-wide text-white transition-colors group-hover:text-[#FF3B30] sm:text-2xl">
                         {item.value}
                       </span>
                     </div>
-                    <ArrowUpRight className="h-5 w-5 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="h-5 w-5 text-[#8E8E98] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FF3B30]" />
                   </a>
                 ))}
               </div>
@@ -938,15 +805,24 @@ export default function PortfolioPage() {
         </RevealSection>
       </main>
 
-      {/* 9. Footer — Graphite (#202124) */}
-      <footer className="border-t-2 border-[#202124] bg-[#202124] px-5 py-8 text-[#F2EEE7] sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center text-xs sm:flex-row sm:text-sm">
-          <p className="font-medium text-[#F2EEE7]/80">
-            © 2026 Goli Dhaman Manikanth · Hyderabad, India
-          </p>
-          <p className="font-display font-extrabold text-[#F2EEE7]">
-            DHAMAN<span className="text-[#F47C5A]">.</span>
-          </p>
+      {/* FOOTER */}
+      <footer className="border-t border-white/10 bg-[#09090B] px-5 py-10 sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <div>
+            <p className="font-display text-lg font-extrabold uppercase tracking-wider text-white">
+              DHAMAN MANIKANTH<span className="text-[#FF3B30]">.</span>
+            </p>
+            <p className="mt-1 text-xs text-[#8E8E98]">
+              © 2026 Goli Dhaman Manikanth · Hyderabad, India
+            </p>
+          </div>
+
+          <a
+            href="#"
+            className="font-label text-[11px] font-bold uppercase tracking-[0.2em] text-white transition-colors hover:text-[#FF3B30]"
+          >
+            BACK TO TOP ↑
+          </a>
         </div>
       </footer>
     </div>

@@ -10,10 +10,7 @@ export interface ProjectItem {
   description: string;
   videoUrl: string;
   thumbnail: string;
-  cardBg: string;
-  cardText: string;
-  accentLabel: string;
-  durationOrTag: string;
+  marqueeLabel: string;
 }
 
 export interface VideoReelItem {
@@ -32,9 +29,30 @@ export interface VisualItem {
   src: string;
 }
 
+export interface ToolkitItem {
+  id: string;
+  title: string;
+  summary: string;
+  phase1: string;
+  phase2: string;
+  chips: string[];
+  highlightTitle: string;
+}
+
+export interface RecognitionItem {
+  id: string;
+  year: string;
+  title: string;
+  subtitle: string;
+  issuer: string;
+  href: string;
+  image: string;
+  badgeText?: string;
+}
+
 /**
  * CursorGlow:
- * Subtle cursor-following radial tint. Disabled for reduced motion or touch.
+ * Subtle cursor-following radial glow on the obsidian canvas.
  */
 export function CursorGlow() {
   const [pos, setPos] = useState({ x: -500, y: -500 });
@@ -50,7 +68,6 @@ export function CursorGlow() {
     }
 
     setEnabled(true);
-
     let frameId = 0;
     const handleMouseMove = (e: MouseEvent) => {
       cancelAnimationFrame(frameId);
@@ -71,9 +88,9 @@ export function CursorGlow() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
+      className="pointer-events-none fixed inset-0 z-30"
       style={{
-        background: `radial-gradient(420px circle at ${pos.x}px ${pos.y}px, rgba(168, 184, 255, 0.14), rgba(244, 124, 90, 0.08) 45%, transparent 75%)`,
+        background: `radial-gradient(460px circle at ${pos.x}px ${pos.y}px, rgba(255, 59, 48, 0.08), rgba(255, 255, 255, 0.03) 45%, transparent 75%)`,
       }}
     />
   );
@@ -81,7 +98,7 @@ export function CursorGlow() {
 
 /**
  * RevealSection:
- * Smooth IntersectionObserver scroll reveal for every section.
+ * Smooth IntersectionObserver scroll reveal.
  */
 export function RevealSection({
   children,
@@ -99,8 +116,7 @@ export function RevealSection({
     const el = ref.current;
     if (!el) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setVisible(true);
       return;
     }
@@ -112,7 +128,7 @@ export function RevealSection({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
     );
 
     observer.observe(el);
@@ -131,160 +147,113 @@ export function RevealSection({
 }
 
 /**
- * TiltCard:
- * Subtle 3D perspective tilt on hover for project cards.
- */
-export function TiltCard({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const [transform, setTransform] = useState(
-    "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
-  );
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const card = cardRef.current;
-    if (!card) return;
-
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotateX = ((y - centerY) / centerY) * -4;
-    const rotateY = ((x - centerX) / centerX) * 4;
-
-    setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`
-    );
-  };
-
-  const handleMouseLeave = () => {
-    setTransform(
-      "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
-    );
-  };
-
-  return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ transform }}
-      className={`transition-transform duration-300 ease-out will-change-transform ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-/**
  * Navbar:
- * Sticky blurred Warm Ivory navbar with sharp Graphite borders.
+ * Reference-video minimalist bar with a stark white MENU button
+ * that opens a full-screen overlay where hovered links turn crimson red (#FF3B30).
  */
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navLinks = [
-    { label: "WORK", href: "#work" },
+  const navItems = [
+    { label: "HOME", href: "#" },
+    { label: "WORKS", href: "#work" },
+    { label: "EXPERIENCE", href: "#experience" },
+    { label: "TOOLKIT", href: "#toolkit" },
     { label: "PROCESS", href: "#process" },
-    { label: "ABOUT", href: "#about" },
     { label: "CONTACT", href: "#contact" },
   ];
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-[#202124] bg-[#F2EEE7]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
-        {/* Logo */}
-        <a
-          href="#"
-          className="font-display text-xl font-extrabold tracking-tight text-[#202124] transition-opacity hover:opacity-80 sm:text-2xl"
-        >
-          DHAMAN<span className="text-[#F47C5A]">.</span>
-        </a>
-
-        {/* Desktop Links */}
-        <nav className="hidden items-center gap-8 md:flex">
-          {navLinks.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="font-label text-xs font-bold tracking-[0.16em] text-[#202124]/80 transition-colors hover:text-[#F47C5A]"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Hire me CTA + Mobile Menu Toggle */}
-        <div className="flex items-center gap-3">
+    <>
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090B]/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
           <a
-            href="#contact"
-            className="editorial-shadow-sm inline-flex items-center justify-center border-2 border-[#202124] bg-[#F47C5A] px-4 py-2 font-label text-xs font-bold uppercase tracking-wider text-[#202124] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 sm:px-5"
+            href="#"
+            className="font-display text-xl font-extrabold uppercase tracking-wider text-white sm:text-2xl"
           >
-            Hire me
+            DHAMAN<span className="text-[#FF3B30]">.</span>
           </a>
 
-          <button
-            type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="editorial-shadow-sm inline-flex h-9 w-9 items-center justify-center border-2 border-[#202124] bg-white text-[#202124] md:hidden"
-          >
-            <span className="sr-only">Toggle navigation</span>
-            <div className="flex flex-col gap-1.5">
-              <span
-                className={`block h-0.5 w-4 bg-current transition-transform ${
-                  menuOpen ? "translate-y-2 rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`block h-0.5 w-4 bg-current transition-opacity ${
-                  menuOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`block h-0.5 w-4 bg-current transition-transform ${
-                  menuOpen ? "-translate-y-2 -rotate-45" : ""
-                }`}
-              />
-            </div>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Dropdown */}
-      {menuOpen && (
-        <nav className="border-t-2 border-[#202124] bg-[#F2EEE7] px-5 py-4 md:hidden">
-          <div className="flex flex-col gap-2">
-            {navLinks.map((item) => (
+          {/* Desktop subtle inline links */}
+          <nav className="hidden items-center gap-7 md:flex">
+            {navItems.slice(1).map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="px-3 py-2 font-label text-xs font-bold tracking-[0.16em] text-[#202124] transition-colors hover:bg-[#A8B8FF]/40"
+                className="font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8E8E98] transition-colors hover:text-white"
               >
                 {item.label}
               </a>
             ))}
+          </nav>
+
+          {/* Stark white MENU button matching reference video */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            className="bg-white px-4 py-1.5 font-label text-[11px] font-bold uppercase tracking-[0.16em] text-[#09090B] transition-colors hover:bg-[#FF3B30] hover:text-white"
+          >
+            MENU
+          </button>
+        </div>
+      </header>
+
+      {/* Full-Screen Overlay Menu (matching 01:08-01:10 in reference video) */}
+      {menuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#09090B]/98 px-6 py-6 backdrop-blur-xl sm:px-10"
+        >
+          <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
+            <span className="font-display text-xl font-extrabold uppercase tracking-wider text-white sm:text-2xl">
+              DHAMAN<span className="text-[#FF3B30]">.</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex items-center gap-1.5 bg-white px-4 py-1.5 font-label text-[11px] font-bold uppercase tracking-[0.16em] text-[#09090B] transition-colors hover:bg-[#FF3B30] hover:text-white"
+            >
+              CLOSE <X className="h-3.5 w-3.5" />
+            </button>
           </div>
-        </nav>
+
+          <nav className="group/nav mx-auto flex flex-col items-center justify-center gap-2 text-center">
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-white/45 transition-all duration-200 hover:scale-105 hover:!text-[#FF3B30] group-hover/nav:text-white/25 sm:text-7xl"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="mx-auto flex w-full max-w-7xl items-center justify-between border-t border-white/10 pt-4 font-label text-[11px] uppercase tracking-[0.18em] text-[#8E8E98]">
+            <span>HYDERABAD, INDIA</span>
+            <span>© 2026 DHAMAN MANIKANTH</span>
+          </div>
+        </div>
       )}
-    </header>
+    </>
   );
 }
 
 /**
  * WorkShowcase:
- * Periwinkle & Coral rectangular project cards with sharp Graphite borders,
- * plus a tabbed AI Reels / Posters vault with a compact, easy-to-view modal.
+ * 2-column Selected Work grid matching reference video (hover marquee + VIEW PROJECT pill),
+ * plus tabbed AI Reels & Brand Visuals vault with compact lightbox modal.
  */
 export function WorkShowcase({
   projects,
@@ -313,169 +282,142 @@ export function WorkShowcase({
 
   return (
     <>
-      {/* Main Featured Projects Grid (Periwinkle & Coral cards) */}
-      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, index) => {
+      {/* 2-Column Selected Work Grid */}
+      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2">
+        {projects.map((project) => {
           const rawUrl = project.videoUrl.trim();
           const isLocalVideo = rawUrl.startsWith("/videos/");
           const isExternal = rawUrl.startsWith("http");
 
           const cardInner = (
-            <div
-              className={`editorial-shadow group flex h-full flex-col overflow-hidden border-2 border-[#202124] ${project.cardBg} ${project.cardText} transition-transform duration-200 ${
-                index % 3 === 1 ? "lg:translate-y-3" : ""
-              }`}
-            >
-              {/* Thumbnail Frame */}
-              <div className="relative aspect-video w-full overflow-hidden border-b-2 border-[#202124] bg-[#202124]">
+            <div className="group cursor-pointer">
+              {/* Image / Video Preview Container */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/10 bg-[#111114]">
                 <img
                   src={project.thumbnail}
                   alt={project.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 group-hover:opacity-75"
                 />
-                <div className="absolute inset-0 bg-[#202124]/25 transition-opacity group-hover:bg-[#202124]/15" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/70 via-transparent to-transparent" />
 
-                <div className="absolute inset-0 flex flex-col justify-between p-3.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="border-2 border-[#202124] bg-[#F2EEE7] px-2.5 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]">
-                      {project.accentLabel}
-                    </span>
-                    <span className="border border-[#202124] bg-[#202124]/85 px-2 py-0.5 font-label text-[10px] font-medium uppercase tracking-wider text-[#F2EEE7]">
-                      {project.durationOrTag}
-                    </span>
+                {/* Hover Marquee Strip (matching 00:12-00:14 in reference video) */}
+                <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden bg-white py-1.5 text-[#09090B] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div className="animate-marquee flex items-center gap-6 whitespace-nowrap font-label text-[11px] font-bold uppercase tracking-[0.2em]">
+                    <span>{project.marqueeLabel}</span>
+                    <span>•</span>
+                    <span>{project.marqueeLabel}</span>
+                    <span>•</span>
+                    <span>{project.marqueeLabel}</span>
+                    <span>•</span>
+                    <span>{project.marqueeLabel}</span>
                   </div>
+                </div>
 
-                  {/* Play / View Indicator */}
-                  <div className="flex items-center justify-center">
-                    <div className="editorial-shadow-sm flex h-11 w-11 items-center justify-center border-2 border-[#202124] bg-[#F2EEE7] text-[#202124] transition-transform duration-200 group-hover:scale-110">
-                      {isLocalVideo ? (
-                        <Play className="ml-0.5 h-4 w-4 fill-current" />
-                      ) : (
-                        <ArrowUpRight className="h-4 w-4" />
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="h-1" />
+                {/* Floating VIEW PROJECT / WATCH REEL Pill */}
+                <div className="absolute left-5 top-5 inline-flex items-center gap-1.5 bg-white px-3 py-1.5 font-label text-[10px] font-bold uppercase tracking-[0.16em] text-[#09090B] opacity-0 transition-all duration-300 group-hover:opacity-100">
+                  {isLocalVideo ? "WATCH REEL" : "VIEW PROJECT"}
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </div>
               </div>
 
-              {/* Card Body */}
-              <div className="flex flex-1 flex-col justify-between p-5">
+              {/* Card Metadata */}
+              <div className="mt-4 flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-label text-[11px] font-bold uppercase tracking-wider opacity-80">
-                    {project.category}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-xl font-extrabold leading-snug">
+                  <h3 className="font-display text-2xl font-bold uppercase tracking-wide text-white transition-colors group-hover:text-[#FF3B30]">
                     {project.title}
                   </h3>
-                  <p className="mt-2 text-sm font-medium leading-relaxed opacity-90">
+                  <p className="mt-1 text-sm text-[#8E8E98]">
                     {project.description}
                   </p>
                 </div>
-
-                <div className="mt-5 flex items-center justify-between border-t-2 border-[#202124]/20 pt-3 font-label text-xs font-bold uppercase tracking-wider">
-                  <span>
-                    {isLocalVideo
-                      ? "WATCH REEL"
-                      : isExternal
-                        ? "VISIT PROJECT"
-                        : "LINK COMING SOON"}
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
+                <span className="shrink-0 border border-white/15 px-2.5 py-1 font-label text-[10px] font-semibold uppercase tracking-wider text-[#8E8E98]">
+                  {project.category}
+                </span>
               </div>
             </div>
           );
 
           if (isLocalVideo) {
             return (
-              <TiltCard key={project.id} className="h-full">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setModalMedia({
-                      type: "video",
-                      src: rawUrl,
-                      title: project.title,
-                      category: project.category,
-                    })
-                  }
-                  className="h-full w-full cursor-pointer text-left"
-                >
-                  {cardInner}
-                </button>
-              </TiltCard>
+              <button
+                key={project.id}
+                type="button"
+                onClick={() =>
+                  setModalMedia({
+                    type: "video",
+                    src: rawUrl,
+                    title: project.title,
+                    category: project.category,
+                  })
+                }
+                className="w-full text-left"
+              >
+                {cardInner}
+              </button>
             );
           }
 
           if (isExternal) {
             return (
-              <TiltCard key={project.id} className="h-full">
-                <a
-                  href={rawUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block h-full cursor-pointer"
-                >
-                  {cardInner}
-                </a>
-              </TiltCard>
+              <a
+                key={project.id}
+                href={rawUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                {cardInner}
+              </a>
             );
           }
 
-          return (
-            <TiltCard key={project.id} className="h-full">
-              <div className="h-full cursor-default">{cardInner}</div>
-            </TiltCard>
-          );
+          return <div key={project.id}>{cardInner}</div>;
         })}
       </div>
 
-      {/* Interactive Reels & Visuals Archive */}
-      <div className="mt-20">
-        <div className="flex flex-col justify-between gap-4 border-b-2 border-[#202124] pb-5 sm:flex-row sm:items-end">
+      {/* Creative Archive Vault (9 AI Reels & 5 Brand Visuals) */}
+      <div className="mt-20 border-t border-white/10 pt-12">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-label text-xs font-bold uppercase tracking-[0.2em] text-[#202124]/70">
-              Portfolio Vault
+            <p className="font-label text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF3B30]">
+              CREATIVE ARCHIVE
             </p>
-            <h3 className="mt-1 font-display text-2xl font-extrabold uppercase tracking-tight text-[#202124] sm:text-3xl">
-              AI Video Reels &amp; Posters
+            <h3 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl">
+              AI VIDEO REELS &amp; POSTERS
             </h3>
           </div>
 
-          <div className="inline-flex border-2 border-[#202124] bg-white p-1 editorial-shadow-sm">
+          <div className="inline-flex border border-white/15 bg-[#111114] p-1">
             <button
               type="button"
               onClick={() => setActiveTab("reels")}
-              className={`inline-flex items-center gap-2 px-4 py-2 font-label text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`inline-flex items-center gap-2 px-4 py-2 font-label text-[11px] font-bold uppercase tracking-wider transition-colors ${
                 activeTab === "reels"
-                  ? "bg-[#202124] text-[#F2EEE7]"
-                  : "text-[#202124] hover:bg-[#A8B8FF]/30"
+                  ? "bg-white text-[#09090B]"
+                  : "text-[#8E8E98] hover:text-white"
               }`}
             >
               <Film className="h-3.5 w-3.5" />
-              AI Reels ({reels.length})
+              AI REELS ({reels.length})
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("visuals")}
-              className={`inline-flex items-center gap-2 px-4 py-2 font-label text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`inline-flex items-center gap-2 px-4 py-2 font-label text-[11px] font-bold uppercase tracking-wider transition-colors ${
                 activeTab === "visuals"
-                  ? "bg-[#202124] text-[#F2EEE7]"
-                  : "text-[#202124] hover:bg-[#F47C5A]/30"
+                  ? "bg-white text-[#09090B]"
+                  : "text-[#8E8E98] hover:text-white"
               }`}
             >
               <ImageIcon className="h-3.5 w-3.5" />
-              Posters &amp; Design ({visuals.length})
+              POSTERS &amp; DESIGN ({visuals.length})
             </button>
           </div>
         </div>
 
-        {/* Reels Grid */}
         {activeTab === "reels" ? (
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {reels.map((reel, idx) => (
+            {reels.map((reel) => (
               <button
                 key={reel.id}
                 type="button"
@@ -487,30 +429,28 @@ export function WorkShowcase({
                     category: reel.category,
                   })
                 }
-                className={`editorial-shadow-sm group overflow-hidden border-2 border-[#202124] text-left transition-transform duration-200 hover:-translate-y-1 ${
-                  idx % 2 === 0 ? "bg-[#A8B8FF]" : "bg-[#F47C5A]"
-                }`}
+                className="group overflow-hidden border border-white/10 bg-[#111114] text-left transition-colors hover:border-[#FF3B30]/70"
               >
-                <div className="relative aspect-video w-full overflow-hidden border-b-2 border-[#202124] bg-[#202124]">
+                <div className="relative aspect-video w-full overflow-hidden bg-black">
                   <img
                     src={reel.poster}
                     alt={reel.title}
-                    className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
                   />
-                  <span className="absolute left-3 top-3 border-2 border-[#202124] bg-[#F2EEE7] px-2.5 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]">
+                  <span className="absolute left-3 top-3 bg-[#09090B]/85 px-2.5 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-white">
                     {reel.tag}
                   </span>
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="editorial-shadow-sm flex h-10 w-10 items-center justify-center border-2 border-[#202124] bg-[#F2EEE7] text-[#202124] transition-transform duration-200 group-hover:scale-110">
+                    <div className="flex h-10 w-10 items-center justify-center bg-white text-[#09090B] transition-transform duration-200 group-hover:scale-110 group-hover:bg-[#FF3B30] group-hover:text-white">
                       <Play className="ml-0.5 h-4 w-4 fill-current" />
                     </div>
                   </div>
                 </div>
-                <div className="p-4 text-[#202124]">
-                  <p className="font-label text-[10px] font-bold uppercase tracking-wider opacity-80">
+                <div className="p-4">
+                  <p className="font-label text-[10px] font-semibold uppercase tracking-wider text-[#FF3B30]">
                     {reel.category}
                   </p>
-                  <h4 className="mt-1 font-display text-base font-extrabold">
+                  <h4 className="mt-1 font-display text-lg font-bold uppercase tracking-wide text-white">
                     {reel.title}
                   </h4>
                 </div>
@@ -518,9 +458,8 @@ export function WorkShowcase({
             ))}
           </div>
         ) : (
-          /* Visuals / Posters Grid */
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visuals.map((item, idx) => (
+            {visuals.map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -532,22 +471,20 @@ export function WorkShowcase({
                     category: item.category,
                   })
                 }
-                className={`editorial-shadow-sm group overflow-hidden border-2 border-[#202124] text-left transition-transform duration-200 hover:-translate-y-1 ${
-                  idx % 2 === 0 ? "bg-[#F47C5A]" : "bg-[#A8B8FF]"
-                }`}
+                className="group overflow-hidden border border-white/10 bg-[#111114] text-left transition-colors hover:border-[#FF3B30]/70"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b-2 border-[#202124] bg-[#202124]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
                   <img
                     src={item.src}
                     alt={item.title}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-4 text-[#202124]">
-                  <p className="font-label text-[10px] font-bold uppercase tracking-wider opacity-80">
+                <div className="p-4">
+                  <p className="font-label text-[10px] font-semibold uppercase tracking-wider text-[#FF3B30]">
                     {item.category}
                   </p>
-                  <h4 className="mt-1 font-display text-base font-extrabold">
+                  <h4 className="mt-1 font-display text-lg font-bold uppercase tracking-wide text-white">
                     {item.title}
                   </h4>
                 </div>
@@ -557,25 +494,25 @@ export function WorkShowcase({
         )}
       </div>
 
-      {/* Compact, Easy-to-View Lightbox Modal */}
+      {/* Compact Easy-to-View Modal */}
       {modalMedia && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={modalMedia.title}
           onClick={() => setModalMedia(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#202124]/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="editorial-shadow w-full max-w-xl overflow-hidden border-2 border-[#202124] bg-[#F2EEE7] text-[#202124]"
+            className="w-full max-w-xl overflow-hidden border border-white/20 bg-[#111114]"
           >
-            <div className="flex items-center justify-between border-b-2 border-[#202124] bg-[#A8B8FF] px-4 py-3">
-              <div className="pr-3">
-                <p className="font-label text-[10px] font-bold uppercase tracking-wider text-[#202124]/80">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+              <div>
+                <p className="font-label text-[10px] font-semibold uppercase tracking-wider text-[#FF3B30]">
                   {modalMedia.category}
                 </p>
-                <h4 className="font-display text-base font-extrabold leading-tight sm:text-lg">
+                <h4 className="font-display text-lg font-bold uppercase text-white">
                   {modalMedia.title}
                 </h4>
               </div>
@@ -583,13 +520,12 @@ export function WorkShowcase({
                 type="button"
                 aria-label="Close viewer"
                 onClick={() => setModalMedia(null)}
-                className="editorial-shadow-sm flex h-8 w-8 shrink-0 items-center justify-center border-2 border-[#202124] bg-[#F2EEE7] text-[#202124] transition-colors hover:bg-[#F47C5A]"
+                className="flex h-8 w-8 items-center justify-center bg-white text-[#09090B] transition-colors hover:bg-[#FF3B30] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-
-            <div className="flex items-center justify-center bg-[#202124] p-3">
+            <div className="flex items-center justify-center bg-black p-3">
               {modalMedia.type === "video" ? (
                 <video
                   src={modalMedia.src}
@@ -610,5 +546,145 @@ export function WorkShowcase({
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * ToolkitSwitcher:
+ * Matches 00:15-00:21 in the reference video:
+ * Left list with `¬` active indicator, right-side live preview panel.
+ */
+export function ToolkitSwitcher({ items }: { items: ToolkitItem[] }) {
+  const [activeId, setActiveId] = useState(items[0].id);
+  const active = items.find((i) => i.id === activeId) ?? items[0];
+
+  return (
+    <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      {/* Left Interactive List */}
+      <div className="flex flex-col justify-between gap-6 lg:col-span-6">
+        <div className="space-y-2">
+          {items.map((item) => {
+            const isActive = item.id === activeId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveId(item.id)}
+                onMouseEnter={() => setActiveId(item.id)}
+                className={`block w-full text-left font-display text-3xl font-extrabold uppercase tracking-tight transition-colors sm:text-4xl ${
+                  isActive
+                    ? "text-white"
+                    : "text-white/30 hover:text-white/70"
+                }`}
+              >
+                {isActive && (
+                  <span className="mr-2 text-[#FF3B30]">¬</span>
+                )}
+                {item.title}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Bottom Description Box */}
+        <div className="border border-white/10 bg-[#111114] p-5">
+          <p className="text-sm leading-relaxed text-[#C4C4CC]">
+            {active.summary}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-4 border-t border-white/10 pt-3 font-label text-[11px] uppercase tracking-wider text-[#8E8E98]">
+            <span>{active.phase1}</span>
+            <span>·</span>
+            <span>{active.phase2}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Interactive Preview Panel */}
+      <div className="relative flex min-h-[300px] flex-col justify-between overflow-hidden border border-white/10 bg-gradient-to-br from-[#141418] via-[#0D0D10] to-[#1A0D0D] p-7 lg:col-span-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#FF3B30]/15 blur-[80px]"
+        />
+        <div className="relative">
+          <span className="inline-block border border-white/15 bg-white/5 px-3 py-1 font-label text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF3B30]">
+            ACTIVE STACK
+          </span>
+          <h3 className="mt-4 font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl">
+            {active.highlightTitle}
+          </h3>
+        </div>
+
+        <div className="relative mt-8 flex flex-wrap gap-2.5">
+          {active.chips.map((chip) => (
+            <span
+              key={chip}
+              className="border border-white/15 bg-[#09090B]/90 px-3.5 py-2 font-label text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-[#FF3B30]"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * RecognitionList:
+ * Clean hairline rows with hover certificate preview matching 00:54 of the reference video.
+ */
+export function RecognitionList({ items }: { items: RecognitionItem[] }) {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  return (
+    <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
+      {items.map((item) => (
+        <a
+          key={item.id}
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onMouseEnter={() => setHoveredId(item.id)}
+          onMouseLeave={() => setHoveredId(null)}
+          className="group relative grid grid-cols-1 items-center gap-4 py-6 transition-colors hover:bg-white/[0.02] md:grid-cols-12"
+        >
+          <div className="font-label text-xs font-bold uppercase tracking-[0.18em] text-[#8E8E98] md:col-span-2">
+            {item.year}
+          </div>
+
+          <div className="md:col-span-7">
+            <div className="flex flex-wrap items-center gap-3">
+              <h4 className="font-display text-xl font-bold uppercase tracking-wide text-white transition-colors group-hover:text-[#FF3B30] sm:text-2xl">
+                {item.title}
+              </h4>
+              {item.badgeText && (
+                <span className="bg-[#FF3B30] px-2 py-0.5 font-label text-[10px] font-bold uppercase tracking-wider text-white">
+                  {item.badgeText}
+                </span>
+              )}
+            </div>
+            <p className="mt-1 text-sm text-[#8E8E98]">{item.subtitle}</p>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
+            <span className="font-label text-xs font-semibold uppercase tracking-wider text-white/80">
+              {item.issuer}
+            </span>
+            <ArrowUpRight className="h-4 w-4 text-[#FF3B30] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </div>
+
+          {/* Floating Certificate Thumbnail Preview on Hover (Desktop) */}
+          {hoveredId === item.id && (
+            <div className="pointer-events-none absolute right-12 top-1/2 z-20 hidden w-44 -translate-y-1/2 overflow-hidden border border-white/25 bg-[#09090B] shadow-2xl lg:block">
+              <img
+                src={item.image}
+                alt={item.title}
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+          )}
+        </a>
+      ))}
+    </div>
   );
 }
